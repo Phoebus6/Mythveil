@@ -1,0 +1,98 @@
+extends CharacterBody2D
+
+@export var movement_speed := 50.0
+@export var hp := 80.0
+
+@export var starting_weapon: PackedScene = preload("res://Player/Attack/thunderbolt_weapon.tscn")
+
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var walkTimer: Timer = %walkTimer
+@onready var experience_manager: Node = $ExperienceManager
+
+var enemy_close: Array = []
+var last_movement = Vector2.UP
+var weapons: Array = [] 
+
+# GUI
+@onready var experience_bar: TextureProgressBar = %ExperienceBar
+@onready var label_level: Label = %LabelLevel
+
+func _ready():
+	UpgradeManager.player_ref = self
+	
+	if starting_weapon:
+		add_weapon(starting_weapon)
+	
+	# Connect experience manager signals
+	experience_manager.experience_changed.connect(_on_experience_changed)
+	experience_manager.level_up.connect(_on_level_up)
+	
+	# Initialize UI
+	var exp_cap = experience_manager.calculate_experience_cap()
+	set_exp_bar(0, exp_cap)
+	label_level.text = str("Level ", experience_manager.get_current_level())
+
+func _physics_process(_delta):
+	movement()
+
+func movement():
+	var mov = Vector2(
+		Input.get_action_strength("input_right") - Input.get_action_strength("input_left"),
+		Input.get_action_strength("input_down") - Input.get_action_strength("input_up")
+	)
+	if mov.x > 0:
+		sprite.flip_h = true
+	elif mov.x < 0:
+		sprite.flip_h = false
+	
+	if mov != Vector2.ZERO:
+		last_movement = mov
+		if walkTimer.is_stopped():
+			sprite.frame = (sprite.frame + 1) % sprite.hframes
+			walkTimer.start()
+	
+	velocity = mov.normalized() * movement_speed
+	move_and_slide()
+
+func add_weapon(weapon_scene: PackedScene):
+	var weapon_instance = weapon_scene.instantiate()
+	add_child(weapon_instance)
+	weapon_instance.init(self)
+	weapons.append(weapon_instance)
+
+func get_random_target() -> Vector2:
+	if enemy_close.size() > 0:
+		return enemy_close.pick_random().global_position
+	return Vector2.UP
+
+func _on_enemy_detection_area_body_entered(body: Node2D) -> void:
+	if not enemy_close.has(body):
+		enemy_close.append(body)
+
+func _on_enemy_detection_area_body_exited(body: Node2D) -> void:
+	if enemy_close.has(body):
+		enemy_close.erase(body)
+
+func _on_hurt_box_hurt(damage, _angle, _knockback):
+	hp -= damage
+
+func _on_grab_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("loot"):
+		area.target = self
+
+func _on_collect_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("loot"):
+		var gem_exp = area.collect()
+		experience_manager.calculate_experience(gem_exp)
+
+func _on_experience_changed(current_exp: int, required_exp: int):
+	set_exp_bar(current_exp, required_exp)
+
+func _on_level_up(new_level: int):
+	label_level.text = str("Level ", new_level)
+	print("Player leveled up to level ", new_level, "!")
+
+func set_exp_bar(set_value = 1, set_max_value = 100):
+	experience_bar.max_value = set_max_value
+	experience_bar.value = set_value

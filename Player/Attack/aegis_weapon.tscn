@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0aksllrmk3oq"]
+
+[ext_resource type="Script" uid="uid://crjeuwjrcs844" path="res://Player/Attack/aegis_weapon.gd" id="1_v7rgt"]
+
+[node name="aegis weapon" type="Node2D"]
+script = ExtResource("1_v7rgt")
+
+[node name="DurationTimer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true

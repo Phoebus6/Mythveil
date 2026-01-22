@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvjivw7dlovys"]
+
+[ext_resource type="Script" uid="uid://cw2vl46ps51gr" path="res://Player/Attack/bloodlust_weapon.gd" id="1_8xiox"]
+
+[node name="Bloodlust Weapon" type="Node2D"]
+top_level = true
+script = ExtResource("1_8xiox")
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 4.0

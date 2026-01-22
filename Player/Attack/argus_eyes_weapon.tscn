@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvunx2rr6iiwe"]
+
+[ext_resource type="Script" uid="uid://cuu268lu5tmx6" path="res://argus_eyes_weapon.gd" id="1_u84i4"]
+
+[node name="Argus Eyes Weapon" type="Node2D"]
+script = ExtResource("1_u84i4")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1

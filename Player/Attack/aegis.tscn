@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dufjmbr8bgre3"]
+
+[ext_resource type="Script" uid="uid://bmn2ncoc2bgtd" path="res://aegis.gd" id="1_nsv87"]
+[ext_resource type="Texture2D" uid="uid://dgl3k0jjbs0lv" path="res://Textures/Items/Weapons/Aegis.png" id="2_l1hkm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2sugm"]
+radius = 21.095
+
+[node name="aegis" type="Area2D" groups=["attack"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_nsv87")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(0.421875, 0.421875)
+texture = ExtResource("2_l1hkm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2sugm")
+
+[node name="RayCooldownTimer" type="Timer" parent="."]
+one_shot = true

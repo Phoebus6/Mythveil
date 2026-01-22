@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cqcxyhn703vd2"]
+
+[ext_resource type="Script" uid="uid://wyfcjwsq1h53" path="res://silver_bow.gd" id="1_k81ux"]
+[ext_resource type="Texture2D" uid="uid://bxdmh2mtjh3un" path="res://Textures/Items/Weapons/Silver Bow.png" id="2_wuqfr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tayis"]
+size = Vector2(50, 12)
+
+[node name="Silver Bow" type="Area2D" groups=["attack"]]
+z_index = 1
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_k81ux")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("2_wuqfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tayis")

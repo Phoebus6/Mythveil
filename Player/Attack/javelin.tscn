@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwtb0loxuduxi"]
+
+[ext_resource type="Texture2D" uid="uid://v3pofkkvt6cs" path="res://Textures/Items/Weapons/javelin_3_new.png" id="1_5mecp"]
+[ext_resource type="Script" uid="uid://tiy5wt8inmfv" path="res://Player/Attack/javelin.gd" id="1_83qy7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83qy7"]
+size = Vector2(35.3553, 4.24264)
+
+[node name="Javelin" type="Area2D" groups=["attack"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_83qy7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5mecp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -0.499999)
+rotation = 0.785398
+shape = SubResource("RectangleShape2D_83qy7")
+disabled = true
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="snd_attack" type="AudioStreamPlayer2D" parent="."]

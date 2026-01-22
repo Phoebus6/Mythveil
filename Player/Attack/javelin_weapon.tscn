@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmabv15ps72h"]
+
+[ext_resource type="Script" uid="uid://cqykpqi6rsc66" path="res://javelin_weapon.gd" id="1_o32kl"]
+
+[node name="Javelin Weapon" type="Node2D"]
+script = ExtResource("1_o32kl")

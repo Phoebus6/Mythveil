@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dc56n2agfol6s"]
+
+[ext_resource type="Script" uid="uid://c3hxvowdm148u" path="res://argus_beam.gd" id="1_88t6n"]
+[ext_resource type="Texture2D" uid="uid://bqdmc67dfupu3" path="res://Textures/Items/Weapons/AegisRay.png" id="2_dmqe3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sty08"]
+size = Vector2(51, 20)
+
+[node name="Argus Beam" type="Area2D" groups=["attack"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_88t6n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(14, 7.62939e-06)
+rotation = 3.14159
+scale = Vector2(0.5, 2.0482)
+texture = ExtResource("2_dmqe3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(15.5, 0)
+shape = SubResource("RectangleShape2D_sty08")

@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://h6a6u8tvw03e"]
+
+[ext_resource type="Script" uid="uid://bh5283ag28rhq" path="res://Player/Attack/bloodlust.gd" id="1_orass"]
+[ext_resource type="Texture2D" uid="uid://b3uqu0qch047k" path="res://Textures/Items/Weapons/Bloodlust.png" id="1_uyel4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orass"]
+size = Vector2(74, 14)
+
+[node name="Bloodlust" type="Area2D" groups=["attack"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_orass")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(30, 0)
+scale = Vector2(0.867188, 0.867188)
+texture = ExtResource("1_uyel4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 0)
+shape = SubResource("RectangleShape2D_orass")
+
+[node name="LifetimeTimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true

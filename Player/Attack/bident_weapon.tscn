@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c845ktbi64f53"]
+
+[ext_resource type="Script" uid="uid://cjrr6hlj3m2oa" path="res://bident_weapon.gd" id="1_cx1fi"]
+
+[node name="bidentWeapon" type="Node2D"]
+script = ExtResource("1_cx1fi")
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 5.0
