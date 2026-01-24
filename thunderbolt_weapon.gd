@@ -20,13 +20,13 @@ var current_ammo := 0
 
 func init(_player: Node2D):
 	player = _player
-	timer.wait_time = attack_cooldown
-	if not timer.timeout.is_connected(_on_timer_timeout):
-		timer.timeout.connect(_on_timer_timeout)
+	update_timer()
+	timer.timeout.connect(_on_timer_timeout)
 	timer.start()
 
 func _on_timer_timeout():
-	current_ammo = base_ammo
+	current_ammo = int(base_ammo + player.attack_count_modifier)
+	if current_ammo < 1: current_ammo = 1
 	shoot_burst()
 
 func shoot_burst():
@@ -50,7 +50,9 @@ func spawn_first_bolt(target_node):
 	bolt.global_position = player.global_position
 	bolt.target_node = target_node
 	
-	bolt.damage = damage
+	bolt.damage = damage * (1.0 + player.damage_modifier)
+	bolt.crit_chance = local_crit_chance + player.global_crit_chance
+	bolt.crit_damage = local_crit_damage + player.global_crit_damage
 	bolt.bounces_left = bounce_count
 	bolt.bounce_range = bounce_range
 	
@@ -79,6 +81,11 @@ func get_random_enemy_in_range():
 	# Pick one at random
 	return valid_targets.pick_random()
 
+func update_timer():
+	# Calculate final cooldown
+	var final_cooldown = attack_cooldown * (1.0 - player.cooldown_reduction_modifier)
+	final_cooldown = max(0.1, final_cooldown)
+	timer.wait_time = final_cooldown
 
 func get_upgrade_info() -> Dictionary:
 	return {
@@ -104,9 +111,7 @@ func apply_upgrade(stat: int, value: float):
 			
 		GameEnums.Stat.COOLDOWN:
 			attack_cooldown = attack_cooldown * (1.0 - value)
-			attack_cooldown = max(0.1, attack_cooldown)
-			if "timer" in self and timer:
-				timer.wait_time = attack_cooldown
+			update_timer()
 			
 		GameEnums.Stat.CRIT_CHANCE:
 			local_crit_chance += value # e.g. +0.05

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmre28qj8e817"]
+
+[ext_resource type="Script" uid="uid://bq1snjo8huwes" path="res://passive_items.gd" id="1_vow1k"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_vow1k")

@@ -1,10 +1,11 @@
 extends Node2D
 
 @export var sunbath_scene: PackedScene = preload("res://Player/Attack/sunbath.tscn")
-@export var level = 1
-@export var damage = 4
-@export var attack_size = 1.0
-@export var hit_reset_interval = 1.0
+
+# Stats Bank
+var damage: float = 4.0
+var attack_size: float = 1.0
+var hit_reset_interval: float = 1.0
 
 var player: Node2D
 var sunbath_instance = null
@@ -16,32 +17,42 @@ func init(_player: Node2D):
 func spawn_sunbath():
 	if sunbath_instance == null or not is_instance_valid(sunbath_instance):
 		sunbath_instance = sunbath_scene.instantiate()
-		sunbath_instance.level = level
 		sunbath_instance.player_ref = player
+		
+		# Apply Initial Stats
+		refresh_instance_stats()
+		
 		get_tree().current_scene.call_deferred("add_child", sunbath_instance)
+
+# --- Helper to Update the Active Instance ---
+func refresh_instance_stats():
+	if is_instance_valid(sunbath_instance) and is_instance_valid(player):
+		# Apply Global Modifiers Here!
+		sunbath_instance.damage = damage * (1.0 + player.damage_modifier)
+		sunbath_instance.attack_size = attack_size * (1.0 + player.area_modifier)
+		
+		# Interval (Cooldown Reduction Logic)
+		var final_interval = hit_reset_interval * (1.0 - player.cooldown_reduction_modifier)
+		sunbath_instance.hit_reset_interval = max(0.1, final_interval)
+		
+		# Trigger visual/logic update
+		sunbath_instance.update_stats()
 
 func get_upgrade_info() -> Dictionary:
 	return {
 		GameEnums.Stat.DAMAGE: 2.0,
 		GameEnums.Stat.INTERVAL: 0.05,
-		GameEnums.Stat.AREA: 0.1
+		GameEnums.Stat.AREA: 0.1,
 	}
 
 func apply_upgrade(stat: int, value: float):
 	match stat:
 		GameEnums.Stat.DAMAGE:
 			damage += value
-			
 		GameEnums.Stat.INTERVAL:
 			hit_reset_interval = hit_reset_interval * (1.0 - value)
-			hit_reset_interval = max(0.1, hit_reset_interval)
-			
 		GameEnums.Stat.AREA:
 			attack_size += value
 			
-	if is_instance_valid(sunbath_instance):
-		sunbath_instance.level += 1
-		sunbath_instance.damage = damage
-		sunbath_instance.hit_reset_interval = hit_reset_interval
-		sunbath_instance.attack_size = attack_size
-		sunbath_instance.update_stats()
+	# Update the live aura immediately
+	refresh_instance_stats()

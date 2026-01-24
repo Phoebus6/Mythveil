@@ -28,6 +28,10 @@ func _on_timer_timeout():
 func spawn_eye_logic():
 	var spawn_pos = player.global_position + Vector2(randf_range(-150, 150), randf_range(-150, 150))
 	
+	var final_damage = damage * (1.0 + player.damage_modifier)
+	var final_duration = duration * (1.0 + player.duration_modifier)
+	var final_ammo = base_ammo + player.attack_count_modifier
+	
 	# Pack current stats to pass down
 	var current_stats = {
 		"damage": damage,
@@ -37,8 +41,10 @@ func spawn_eye_logic():
 		"duration": duration
 	}
 	
+	var final_cap = int(max_summon_count + player.summon_count_modifier)
+	
 	# CHECK: Are we at the cap?
-	if active_eyes.size() >= int(max_summon_count):
+	if active_eyes.size() >= final_cap:
 		# --- RECYCLE LOGIC ---
 		var oldest_eye = active_eyes.pop_front() # Remove from front (Oldest)
 		
@@ -65,9 +71,9 @@ func create_new_eye(pos):
 	eye.attack_range = attack_range
 	eye.beams_per_shot = base_ammo
 	eye.projectile_speed = beam_speed
-	eye.life_duration = duration 
-	eye.player_ref = player
+	eye.life_duration = duration
 	
+	eye.player_ref = player
 	eye.global_position = pos
 	
 	# Track

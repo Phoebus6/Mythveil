@@ -2,6 +2,15 @@ extends CharacterBody2D
 
 @export var movement_speed := 50.0
 @export var hp := 80.0
+var damage_modifier: float = 0.0          
+var cooldown_reduction_modifier: float = 0.0
+var area_modifier: float = 0.0
+var movement_speed_modifier: float = 0.0 
+var duration_modifier: float = 0.0
+var attack_count_modifier: float = 0.0 
+var summon_count_modifier: float = 0.0 
+var global_crit_chance: float = 0.0
+var global_crit_damage: float = 0.0
 
 @export var starting_weapon: PackedScene = preload("res://Player/Attack/thunderbolt_weapon.tscn")
 
@@ -12,7 +21,8 @@ extends CharacterBody2D
 
 var enemy_close: Array = []
 var last_movement = Vector2.UP
-var weapons: Array = [] 
+var weapons: Array = []
+var relics: Array = []
 
 # GUI
 @onready var experience_bar: TextureProgressBar = %ExperienceBar
@@ -61,6 +71,12 @@ func add_weapon(weapon_scene: PackedScene):
 	weapon_instance.init(self)
 	weapons.append(weapon_instance)
 
+func add_relic(relic_scene: PackedScene):
+	var relic_instance = relic_scene.instantiate()
+	add_child(relic_instance)
+	relic_instance.init(self)
+	relics.append(relic_instance)
+
 func get_random_target() -> Vector2:
 	if enemy_close.size() > 0:
 		return enemy_close.pick_random().global_position
@@ -96,3 +112,30 @@ func _on_level_up(new_level: int):
 func set_exp_bar(set_value = 1, set_max_value = 100):
 	experience_bar.max_value = set_max_value
 	experience_bar.value = set_value
+
+func apply_global_stat(stat: int, value: float):
+	match stat:
+		GameEnums.Stat.DAMAGE_PERCENTAGE:
+			damage_modifier += value
+			print("Global Damage Bonus: ", damage_modifier)
+			
+		GameEnums.Stat.COOLDOWN:
+			cooldown_reduction_modifier += value
+			
+		GameEnums.Stat.AREA:
+			area_modifier += value
+			
+		GameEnums.Stat.SPEED:
+			movement_speed_modifier += value
+			
+		GameEnums.Stat.DURATION:
+			duration_modifier += value
+			
+		GameEnums.Stat.SUMMON_COUNT:
+			summon_count_modifier += value
+			
+		GameEnums.Stat.ATTACK_COUNT:
+			attack_count_modifier += value
+			
+		GameEnums.Stat.CRIT_CHANCE:
+			global_crit_chance += value

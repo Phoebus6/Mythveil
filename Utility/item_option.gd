@@ -24,16 +24,22 @@ func _input(event):
 func set_upgrade_data(data):
 	upgrade_data = data
 	
-	if data["card_type"] == "new_weapon":
+	# NEW ITEM LOGIC
+	if "new_" in data["card_type"]:
 		lbl_name.text = data["name"]
 		lbl_description.text = data["description"]
 		lbl_rarity.text = "New!"
-		color = Color("ff9900") # Orange background for new stuff
-		return # Stop here, don't try to parse stats
+		color = Color("ff9900")
+		return
+
+	# UPGRADE LOGIC
+	var item = data["item_ref"] # <--- Updated Key
 	
-	# 1. Set Name
-	if is_instance_valid(data["weapon_ref"]):
-		lbl_name.text = data["weapon_ref"].name.replace("Weapon", "").replace("_", " ")
+	# Handle Name (Check if it's a Weapon or Relic)
+	if "item_name" in item:
+		lbl_name.text = item.item_name
+	else:
+		lbl_name.text = item.name.replace("Weapon", "").replace("_", " ")
 	
 	# 2. Set Description (Loop through ALL stats)
 	var description_text = ""

@@ -1,11 +1,16 @@
 extends Area2D
 
 var level = 1
-var damage = 10
+var damage = 10.0
 var knockback_amount = 0
 var attack_size = 1.0
 var lifetime = 0.4
 var attack_range = 30.0
+
+# --- CRIT VARIABLES (REQUIRED) ---
+var crit_chance = 0.0
+var crit_damage = 0.0
+# --------------------------------
 
 var player_ref = null
 var target_enemy = null
@@ -22,6 +27,16 @@ func _ready():
 	add_to_group("attack")
 	collision.disabled = false
 	visible = false
+	
+	# --- CRIT ROLL ON SPAWN ---
+	# Bloodlust spear hits ONCE → decide crit now
+	if randf() < crit_chance:
+		damage *= (2.0 + crit_damage)
+		# Optional feedback
+		modulate = Color(2, 1.6, 1.6)
+		scale *= 1.15
+	# -------------------------
+
 	update_stats()
 	
 	lifetime_timer.wait_time = lifetime
@@ -30,20 +45,13 @@ func _ready():
 	lifetime_timer.start()
 
 func update_stats():
-	match level:
-		1:
-			damage = 10
-			knockback_amount = 0
-			attack_size = 1.0
-			lifetime = 0.4
-	
 	scale = Vector2.ONE * attack_size
 
 func setup_spear(enemy, angle_offset: float):
 	target_enemy = enemy
 	offset_angle = angle_offset
 	
-	# Calculate locked angle now that we have all info
+	# Lock direction immediately
 	if is_instance_valid(enemy) and is_instance_valid(player_ref):
 		var direction = player_ref.global_position.direction_to(enemy.global_position)
 		locked_angle = direction.angle() + angle_offset
@@ -54,13 +62,12 @@ func _physics_process(delta):
 		queue_free()
 		return
 	
-	# If not setup yet (shouldn't happen but safety check)
+	# Safety fallback
 	if not is_setup and is_instance_valid(target_enemy):
 		var direction = player_ref.global_position.direction_to(target_enemy.global_position)
 		locked_angle = direction.angle() + offset_angle
 		is_setup = true
 	
-	# Position based on locked angle
 	if is_setup:
 		visible = true
 		global_position = player_ref.global_position + Vector2(
@@ -72,7 +79,7 @@ func _physics_process(delta):
 func can_hit_enemy(enemy_id) -> bool:
 	return not hit_enemies.has(enemy_id)
 
-func enemy_hit(charge := 1, enemy_id = null):
+func enemy_hit(_charge := 1, enemy_id = null):
 	if enemy_id != null:
 		hit_enemies.append(enemy_id)
 

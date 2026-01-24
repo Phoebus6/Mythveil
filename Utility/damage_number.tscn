@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1kvj3bq5hk0"]
+
+[ext_resource type="Script" uid="uid://d35alofi55b2c" path="res://Utility/damage_number.gd" id="1_2gr86"]
+
+[node name="damage_number" type="Node2D"]
+script = ExtResource("1_2gr86")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.7, 0.7)
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1

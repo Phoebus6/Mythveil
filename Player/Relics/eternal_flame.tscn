@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://blaau0hc3ydqa"]
+
+[ext_resource type="PackedScene" uid="uid://dmre28qj8e817" path="res://Player/Relics/passive_base.tscn" id="1_1sj5i"]
+
+[node name="Eternal Flame" instance=ExtResource("1_1sj5i")]
+item_name = "Eternal Flame"
+target_stat = 4

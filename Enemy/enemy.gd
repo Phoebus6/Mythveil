@@ -17,6 +17,7 @@ var slow_timer: Timer
 @onready var loot_base = get_tree().get_first_node_in_group("loot")
 
 var exp_gem = preload("res://Objects/experience_gem.tscn")
+var damage_num_scene = preload("res://Utility/damage_number.tscn")
 
 func _ready():
 	anim.play("walk")
@@ -64,9 +65,15 @@ func death():
 	loot_base.call_deferred("add_child", new_gem)
 	queue_free()
 
+
 func _on_hurt_box_hurt(damage, angle, knockback_amount):
 	hp -= damage
-	# print("Damage dealt: ", damage)
 	knockback = angle * knockback_amount
+	
+	var popup = damage_num_scene.instantiate()
+	popup.position = global_position
+	popup.set_values(damage, false) # 'false' for crit until we fix the pipeline
+	get_tree().current_scene.call_deferred("add_child", popup)
+	
 	if hp <= 0:
 		death()

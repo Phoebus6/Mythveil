@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://6oryjuixo105"]
+
+[ext_resource type="PackedScene" uid="uid://dmre28qj8e817" path="res://Player/Relics/passive_base.tscn" id="1_26lgh"]
+
+[node name="Commanders Staff" instance=ExtResource("1_26lgh")]
+item_name = "Commander's Staff"
+target_stat = 7
+base_value = 1.0

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://7n1rdbdd60ax"]
+
+[ext_resource type="PackedScene" uid="uid://dmre28qj8e817" path="res://Player/Relics/passive_base.tscn" id="1_vvoki"]
+
+[node name="Prism Shard" instance=ExtResource("1_vvoki")]
+item_name = "Prism Shard"
+target_stat = 2

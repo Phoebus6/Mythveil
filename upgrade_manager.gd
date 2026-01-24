@@ -4,6 +4,7 @@ extends Node
 var player_ref = null
 
 const MAX_WEAPONS = 6
+const MAX_RELICS = 6
 
 # IN JAIL FOR NOW
 #preload("res://Player/Attack/ice_spear.tscn"),
@@ -19,6 +20,17 @@ preload("res://Player/Attack/winters_breath_weapon.tscn"),
 preload("res://Player/Attack/silver_bow_weapon.tscn"),
 preload("res://Player/Attack/thunderbolt_weapon.tscn"),
 preload("res://Player/Attack/argus_eyes_weapon.tscn")
+]
+
+var relic_pool: Array[PackedScene] = [
+	preload("res://Player/Relics/beast_claw.tscn"),
+	preload("res://Player/Relics/commanders_staff.tscn"),
+	preload("res://Player/Relics/empty_hourglass.tscn"),
+	preload("res://Player/Relics/eternal_flame.tscn"),
+	preload("res://Player/Relics/hunters_talisman.tscn"),
+	preload("res://Player/Relics/hydras_teeth.tscn"),
+	preload("res://Player/Relics/prism_shard.tscn"),
+	preload("res://Player/Relics/speedsters_sandals.tscn")
 ]
 
 const RARITY_CONFIG = {
@@ -42,36 +54,69 @@ func get_level_up_options(amount: int) -> Array:
 	
 	var all_options = []
 	
-	# 1. Create UPGRADE Options (For weapons we already have)
+	# --- 1. WEAPON UPGRADES (Existing) ---
 	for weapon in player_ref.weapons:
-		var upgrade_card = _generate_upgrade_card(weapon)
-		all_options.append(upgrade_card)
+		# Check for Max Level/Evolution here later
+		var card = _generate_upgrade_card(weapon)
+		all_options.append(card)
 		
-	# 2. Create NEW WEAPON Options (For weapons we don't have)
+	# --- 2. RELIC UPGRADES (New!) ---
+	# We assume player has a 'relics' array, similar to 'weapons'
+	for relic in player_ref.relics:
+		var card = _generate_upgrade_card(relic)
+		all_options.append(card)
+	
+	# --- 3. NEW WEAPONS (Existing) ---
 	if player_ref.weapons.size() < MAX_WEAPONS:
 		for weapon_scene in weapon_pool:
-			# Check if player already has this weapon
-			if not player_has_weapon(weapon_scene):
-				var new_weapon_card = _generate_new_weapon_card(weapon_scene)
-				all_options.append(new_weapon_card)
-	
-	# 3. Shuffle and Pick
+			if not player_has_item(weapon_scene, player_ref.weapons):
+				var card = _generate_new_item_card(weapon_scene, "weapon")
+				all_options.append(card)
+				
+	# --- 4. NEW RELICS (New!) ---
+	if player_ref.relics.size() < MAX_RELICS:
+		for relic_scene in relic_pool:
+			if not player_has_item(relic_scene, player_ref.relics):
+				var card = _generate_new_item_card(relic_scene, "relic")
+				all_options.append(card)
+
+	# 5. Shuffle and Pick
 	all_options.shuffle()
 	
 	var picked_options = []
 	var pick_count = min(amount, all_options.size())
-	
 	for i in range(pick_count):
 		picked_options.append(all_options[i])
 		
 	return picked_options
 
-func player_has_weapon(scene_to_check: PackedScene) -> bool:
-	for w in player_ref.weapons:
-		# Check if the filename matches (simplest way for now)
-		if w.scene_file_path == scene_to_check.resource_path:
+# Generic helper for both lists
+func player_has_item(scene_to_check: PackedScene, inventory_list: Array) -> bool:
+	for item in inventory_list:
+		if item.scene_file_path == scene_to_check.resource_path:
 			return true
 	return false
+
+# Updated New Card Generator (Generic)
+func _generate_new_item_card(scene: PackedScene, type: String) -> Dictionary:
+	var temp_instance = scene.instantiate()
+	var display_name = ""
+	
+	if "item_name" in temp_instance:
+		display_name = temp_instance.item_name
+	else:
+		display_name = temp_instance.name.replace("Weapon", "").replace("_", " ")
+		
+	temp_instance.queue_free()
+	
+	return {
+		"card_type": "new_" + type,
+		"item_ref": null, # New items don't have a reference yet
+		"scene": scene,   # <--- Keep this consistent
+		"rarity": "New!",
+		"name": display_name,
+		"description": "Unlock this new item."
+	}
 
 func _generate_new_weapon_card(scene: PackedScene) -> Dictionary:
 	# Instantiate temporarily just to get the name/stats (or hardcode names later)
@@ -88,7 +133,7 @@ func _generate_new_weapon_card(scene: PackedScene) -> Dictionary:
 	}
 
 # This is a helper function that takes a SPECIFIC weapon and rolls stats
-func _generate_upgrade_card(weapon) -> Dictionary:
+func _generate_upgrade_card(item) -> Dictionary:
 	# 1. Roll Rarity
 	var roll = randi() % 100
 	var rarity = "Common"
@@ -100,7 +145,7 @@ func _generate_upgrade_card(weapon) -> Dictionary:
 	var config = RARITY_CONFIG[rarity]
 	
 	# 2. Get Stats & Shuffle
-	var upgrade_info = weapon.get_upgrade_info()
+	var upgrade_info = item.get_upgrade_info()
 	var available_stats = upgrade_info.keys()
 	available_stats.shuffle()
 	
@@ -119,7 +164,7 @@ func _generate_upgrade_card(weapon) -> Dictionary:
 	
 	return {
 		"card_type": "upgrade",
-		"weapon_ref": weapon,
+		"item_ref": item,
 		"rarity": rarity,
 		"stats": stats_list
 	}
@@ -127,13 +172,14 @@ func _generate_upgrade_card(weapon) -> Dictionary:
 
 func apply_upgrade(data):
 	if data["card_type"] == "new_weapon":
-		# Add the new weapon to the player
-		player_ref.add_weapon(data["weapon_scene"])
-		print("Unlocked new weapon: ", data["name"])
+		player_ref.add_weapon(data["scene"])
+		
+	elif data["card_type"] == "new_relic":
+		player_ref.add_relic(data["scene"])
 		
 	elif data["card_type"] == "upgrade":
-		# Existing logic
-		var weapon = data["weapon_ref"]
+		var item = data["item_ref"] # <--- Updated Key
 		var stats_list = data["stats"]
+		
 		for stat_entry in stats_list:
-			weapon.apply_upgrade(stat_entry["type"], stat_entry["value"])
+			item.apply_upgrade(stat_entry["type"], stat_entry["value"])

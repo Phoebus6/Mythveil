@@ -4,6 +4,8 @@ extends Node2D
 var damage = 5
 var bounces_left = 0
 var bounce_range = 80.0
+var crit_chance = 0.0
+var crit_damage = 0.0
 var hit_history = [] # Stores Instance IDs of enemies hit in this chain
 
 # Setup variables
@@ -61,10 +63,23 @@ func create_lightning_geometry(start: Vector2, end: Vector2):
 	line.add_point(end)
 
 func apply_damage(enemy):
-	# Access the Enemy's Hurtbox or Damage function directly
+	# Calculate Crit Here!
+	var final_damage = damage
+	var is_crit = false
+	
+	if randf() < crit_chance:
+		# If crit_damage is 0.0 (bonus), we assume base is 2x. 
+		# Or if crit_damage is total multiplier (e.g. 2.0), just multiply.
+		# Assuming 'crit_damage' variable holds the BONUS (e.g. +0.5).
+		# Base Crit is usually 2.0. So Total = 2.0 + Bonus.
+		var total_mult = 2.0 + crit_damage
+		final_damage *= total_mult
+		is_crit = true
+		# Optional: Spawn "CRIT!" text here later
+	
 	if enemy.has_method("_on_hurt_box_hurt"):
-		# Damage, Angle (0 for lightning), Knockback (0 for lightning)
-		enemy._on_hurt_box_hurt(damage, Vector2.ZERO, 0)
+		# Pass final_damage instead of 'damage'
+		enemy._on_hurt_box_hurt(final_damage, Vector2.ZERO, 0)
 
 func chain_to_next():
 	if not is_instance_valid(target_node): return
@@ -81,7 +96,8 @@ func chain_to_next():
 		
 		# Pass Stats
 		next_link.damage = damage
-		next_link.bounces_left = bounces_left - 1
+		next_link.crit_chance = crit_chance
+		next_link.crit_damage = crit_damage
 		next_link.bounce_range = bounce_range
 		next_link.hit_history = hit_history.duplicate() # Pass the blacklist
 		

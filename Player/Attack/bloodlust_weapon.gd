@@ -18,13 +18,20 @@ var ammo := 0  # Available spears to shoot
 
 func init(_player: Node2D):
 	player = _player
-	attack_timer.wait_time = attack_cooldown
-	attack_timer.one_shot = false
-	attack_timer.timeout.connect(_on_attack_timer_timeout)
+	update_timer() # Use helper
+	if not attack_timer.timeout.is_connected(_on_attack_timer_timeout):
+		attack_timer.timeout.connect(_on_attack_timer_timeout)
 	attack_timer.start()
 
+func update_timer():
+	if not is_instance_valid(player): return
+	var final_cooldown = attack_cooldown * (1.0 - player.cooldown_reduction_modifier)
+	attack_timer.wait_time = max(0.1, final_cooldown)
+
 func _on_attack_timer_timeout():
-	ammo += base_ammo
+	# Update Ammo with Global Stat
+	ammo = int(base_ammo + player.attack_count_modifier)
+	if ammo < 1: ammo = 1
 	attack()
 
 func attack():
@@ -63,7 +70,19 @@ func spawn_spear(enemy, angle_offset: float):
 	var spear = bloodlust_scene.instantiate()
 	spear.level = level
 	spear.player_ref = player
+	
+	# --- PASS STATS ---
+	spear.damage = damage * (1.0 + player.damage_modifier)
+	spear.knockback_amount = knockback_amount # You can add global knockback modifier if you want
+	spear.attack_size = attack_size * (1.0 + player.area_modifier)
+	# Lifetime/Range logic...
+	
+	spear.crit_chance = local_crit_chance + player.global_crit_chance
+	spear.crit_damage = 0.0 + player.global_crit_damage # (Assuming base is handled in spear)
+	# ------------------
+	
 	spear.setup_spear(enemy, angle_offset)
+	# Use call_deferred add_child to be safe, or just add_child since it's not physics-dependent immediately
 	add_child(spear)
 
 func get_closest_enemy() -> Node2D:
@@ -104,16 +123,10 @@ func apply_upgrade(stat: int, value: float):
 	match stat:
 		GameEnums.Stat.DAMAGE:
 			damage += value
-			
 		GameEnums.Stat.ATTACK_COUNT:
 			base_ammo += value
-			
 		GameEnums.Stat.COOLDOWN:
 			attack_cooldown = attack_cooldown * (1.0 - value)
-			attack_cooldown = max(0.1, attack_cooldown)
-			if "attack_timer" in self and attack_timer:
-				attack_timer.wait_time = attack_cooldown
-			
+			update_timer() # Recalculate
 		GameEnums.Stat.CRIT_CHANCE:
-			local_crit_chance += value # e.g. +0.05
-			
+			local_crit_chance += value
