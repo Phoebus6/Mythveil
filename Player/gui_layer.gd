@@ -6,10 +6,12 @@ extends CanvasLayer
 @onready var upgrade_options: VBoxContainer = %UpgradeOptions
 @onready var sound_level_up: AudioStreamPlayer = $GUI/LevelUp/Sound_LevelUp
 @onready var item_options = preload("res://Utility/item_option.tscn")
+@onready var health_bar = %HealthBar
 
 var experience_manager = null
 var level_up_hidden_position = Vector2(220, -300)  # Off-screen position
 var level_up_shown_position = Vector2(220, 50)     # On-screen position
+var time_elapsed = 0.0
 
 func _ready():
 	experience_manager = get_tree().get_first_node_in_group("experience_manager")
@@ -20,6 +22,12 @@ func _ready():
 	# Initialize panel off-screen
 	level_up.position = level_up_hidden_position
 	level_up.visible = false
+
+func _process(delta):
+	if get_tree().paused: return
+	
+	time_elapsed += delta
+	update_timer_display()
 
 func _on_experience_changed(current_exp: int, required_exp: int):
 	experience_bar.max_value = required_exp
@@ -76,3 +84,19 @@ func upgrade_character(upgrade_data):
 	# Resume EXP flow
 	if experience_manager:
 		experience_manager.on_level_up_ui_closed()
+
+func update_timer_display():
+	var minutes = int(time_elapsed / 60)
+	var seconds = int(time_elapsed) % 60
+	
+	# "%02d" forces "05" instead of "5"
+	$TimerLabel.text = "%02d:%02d" % [minutes, seconds]
+	
+	# Optional: Win Condition
+	if minutes >= 30:
+		get_tree().quit()
+
+func _on_player_health_changed(current, max_hp):
+	if health_bar:
+		health_bar.max_value = max_hp
+		health_bar.value = current

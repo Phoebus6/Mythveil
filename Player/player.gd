@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var movement_speed := 50.0
 @export var hp := 80.0
+var max_hp = hp
 var damage_modifier: float = 0.0          
 var cooldown_reduction_modifier: float = 0.0
 var area_modifier: float = 0.0
@@ -25,8 +26,11 @@ var weapons: Array = []
 var relics: Array = []
 
 # GUI
+@onready var gui_layer = $GUILayer
 @onready var experience_bar: TextureProgressBar = %ExperienceBar
 @onready var label_level: Label = %LabelLevel
+
+signal health_changed(current, max)
 
 func _ready():
 	UpgradeManager.player_ref = self
@@ -42,6 +46,9 @@ func _ready():
 	var exp_cap = experience_manager.calculate_experience_cap()
 	set_exp_bar(0, exp_cap)
 	label_level.text = str("Level ", experience_manager.get_current_level())
+	
+	health_changed.connect(gui_layer._on_player_health_changed)
+	health_changed.emit(hp, max_hp)
 
 func _physics_process(_delta):
 	movement()
@@ -62,7 +69,7 @@ func movement():
 			sprite.frame = (sprite.frame + 1) % sprite.hframes
 			walkTimer.start()
 	
-	velocity = mov.normalized() * movement_speed
+	velocity = mov.normalized() * (movement_speed + movement_speed_modifier)
 	move_and_slide()
 
 func add_weapon(weapon_scene: PackedScene):
@@ -92,6 +99,9 @@ func _on_enemy_detection_area_body_exited(body: Node2D) -> void:
 
 func _on_hurt_box_hurt(damage, _angle, _knockback):
 	hp -= damage
+	health_changed.emit(hp, max_hp)
+	if hp <= 0:
+		get_tree().quit()
 
 func _on_grab_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("loot"):

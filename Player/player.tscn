@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://xrgriuy24ir8"]
+[gd_scene load_steps=16 format=3 uid="uid://xrgriuy24ir8"]
 
 [ext_resource type="Script" uid="uid://nfl55qit6287" path="res://Player/player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://mebvaprnwwao" path="res://Textures/Player/player_sprite.png" id="1_l8h54"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bamhrfxcqg2vk" path="res://Textures/GUI/exp_progress.png" id="5_k53q1"]
 [ext_resource type="PackedScene" uid="uid://bm120sfg0ff83" path="res://Utility/experience_manager.tscn" id="6_fhl08"]
 [ext_resource type="AudioStream" uid="uid://bku30ojonaarw" path="res://Audio/SoundEffect/levelup.ogg" id="7_od3ui"]
+[ext_resource type="Texture2D" uid="uid://dw0rulg48jw2x" path="res://Textures/GUI/healthbar.png" id="8_x3vf3"]
+[ext_resource type="Texture2D" uid="uid://ni15ld0itmvf" path="res://Textures/GUI/health.png" id="9_apopc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
 radius = 5.0
@@ -155,6 +157,28 @@ offset_bottom = 100.0
 [node name="Sound_LevelUp" type="AudioStreamPlayer" parent="GUILayer/GUI/LevelUp"]
 stream = ExtResource("7_od3ui")
 volume_db = -10.0
+
+[node name="TimerLabel" type="Label" parent="GUILayer"]
+offset_left = 300.0
+offset_top = 17.0
+offset_right = 341.0
+offset_bottom = 40.0
+text = "00:00"
+vertical_alignment = 1
+
+[node name="HealthBar" type="TextureProgressBar" parent="GUILayer"]
+unique_name_in_owner = true
+z_index = 2
+texture_repeat = 2
+offset_left = 6.0
+offset_top = 22.0
+offset_right = 46.0
+offset_bottom = 32.0
+value = 100.0
+texture_over = ExtResource("8_x3vf3")
+texture_progress = ExtResource("9_apopc")
+tint_under = Color(0.0214346, 0.0214346, 0.0214346, 1)
+tint_progress = Color(0.796078, 0, 0.25098, 1)
 
 [node name="ExperienceManager" parent="." groups=["experience_manager"] instance=ExtResource("6_fhl08")]
 unique_name_in_owner = true
