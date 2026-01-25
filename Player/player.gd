@@ -13,7 +13,7 @@ var summon_count_modifier: float = 0.0
 var global_crit_chance: float = 0.0
 var global_crit_damage: float = 0.0
 
-@export var starting_weapon: PackedScene = preload("res://Player/Attack/thunderbolt_weapon.tscn")
+@export var starting_weapon: PackedScene = preload("res://Player/Attack/argus_eyes_weapon.tscn")
 
 
 @onready var sprite: Sprite2D = $Sprite2D
