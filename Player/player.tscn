@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://xrgriuy24ir8"]
+[gd_scene load_steps=17 format=3 uid="uid://xrgriuy24ir8"]
 
 [ext_resource type="Script" uid="uid://nfl55qit6287" path="res://Player/player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://mebvaprnwwao" path="res://Textures/Player/player_sprite.png" id="1_l8h54"]
@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://bku30ojonaarw" path="res://Audio/SoundEffect/levelup.ogg" id="7_od3ui"]
 [ext_resource type="Texture2D" uid="uid://dw0rulg48jw2x" path="res://Textures/GUI/healthbar.png" id="8_x3vf3"]
 [ext_resource type="Texture2D" uid="uid://ni15ld0itmvf" path="res://Textures/GUI/health.png" id="9_apopc"]
+[ext_resource type="PackedScene" uid="uid://cvm1d5vxqdrh6" path="res://Utility/nikes_blessing.tscn" id="11_apopc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
 radius = 5.0
@@ -182,6 +183,8 @@ tint_progress = Color(0.796078, 0, 0.25098, 1)
 
 [node name="ExperienceManager" parent="." groups=["experience_manager"] instance=ExtResource("6_fhl08")]
 unique_name_in_owner = true
+
+[node name="Blessing Manager" parent="." instance=ExtResource("11_apopc")]
 
 [connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
 [connection signal="timeout" from="Attack/IceSpearTimer" to="." method="_on_ice_spear_timer_timeout"]

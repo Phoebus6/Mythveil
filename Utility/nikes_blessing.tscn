@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvm1d5vxqdrh6"]
+
+[ext_resource type="Script" uid="uid://c1qd1tp3m8sia" path="res://nikes_blessing.gd" id="1_kbf7u"]
+
+[node name="Nike\'s Blessing" type="Node"]
+script = ExtResource("1_kbf7u")

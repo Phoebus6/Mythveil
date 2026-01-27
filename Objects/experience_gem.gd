@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var experience := 300
+@export var experience := 3000
 
 var spr_green = preload("res://Textures/Items/Gems/Gem_green.png")
 var spr_blue = preload("res://Textures/Items/Gems/Gem_blue.png")

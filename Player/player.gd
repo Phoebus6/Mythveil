@@ -31,6 +31,8 @@ var relics: Array = []
 @onready var label_level: Label = %LabelLevel
 
 signal health_changed(current, max)
+signal exp_collected(amount)
+signal player_hit(damage_amount)
 
 func _ready():
 	UpgradeManager.player_ref = self
@@ -100,6 +102,7 @@ func _on_enemy_detection_area_body_exited(body: Node2D) -> void:
 func _on_hurt_box_hurt(damage, _angle, _knockback):
 	hp -= damage
 	health_changed.emit(hp, max_hp)
+	player_hit.emit(damage)
 	if hp <= 0:
 		get_tree().quit()
 
@@ -111,6 +114,7 @@ func _on_collect_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("loot"):
 		var gem_exp = area.collect()
 		experience_manager.calculate_experience(gem_exp)
+		exp_collected.emit(gem_exp)
 
 func _on_experience_changed(current_exp: int, required_exp: int):
 	set_exp_bar(current_exp, required_exp)
