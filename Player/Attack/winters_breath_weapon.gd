@@ -3,7 +3,7 @@ extends Node2D
 @export var breath_scene: PackedScene = preload("res://Player/Attack/winters_breath.tscn")
 @export var level = 1
 @export var attack_cooldown := 5.0
-@export var damage = 5
+@export var damage = 5.0
 @export var attack_size = 1.0
 @export var duration = 1.0
 @export var hit_reset_interval = 0.5

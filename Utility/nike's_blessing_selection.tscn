@@ -1,0 +1,180 @@
+[gd_scene load_steps=2 format=3 uid="uid://bowysj8j5cd4v"]
+
+[ext_resource type="Script" uid="uid://c20rhx3h56g85" path="res://Utility/nike's_blessing_selection.gd" id="1_ftqju"]
+
+[node name="Nike\'s Blessing Selection" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_ftqju")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Blessing Card" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/Blessing Card"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Wrath of the Victor"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="HBoxContainer/Blessing Card"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 8
+text = "test 23242142141"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Blessing Card"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Blessing Card2" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card2"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/Blessing Card2"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Fleetfoot Triumph"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="HBoxContainer/Blessing Card2"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 8
+text = "test 23242142141"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Blessing Card2"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Blessing Card3" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card3"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/Blessing Card3"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Radiance of Glory"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="HBoxContainer/Blessing Card3"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 8
+text = "test 23242142141"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Blessing Card3"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Blessing Card4" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card4"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/Blessing Card4"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Will of the Unbroken"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="HBoxContainer/Blessing Card4"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 8
+text = "test 23242142141"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Blessing Card4"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Blessing Card5" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card5"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/Blessing Card5"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Abyssal Dominion"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="HBoxContainer/Blessing Card5"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 8
+text = "test 23242142141"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Blessing Card5"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Blessing Card6" type="PanelContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card6"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/Blessing Card6"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Shade of Inevitability"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="HBoxContainer/Blessing Card6"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 8
+text = "test 23242142141"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="HBoxContainer/Blessing Card6"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 639.0
+offset_right = 639.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.588235)

@@ -1,13 +1,11 @@
 extends Node2D
 
-
-
 func set_values(value: float, is_crit: bool = false):
 	$Label.text = str(int(value))
 	
 	if is_crit:
 		$Label.modulate = Color(1, 1, 0) # Yellow
-		scale *= 1.5
+		scale *= 2
 	else:
 		$Label.modulate = Color(1, 1, 1) # White
 		

@@ -1,8 +1,7 @@
 extends Area2D
 
 var level = 1
-var damage = 5
-var knockback_amount = 0
+var damage = 5.0
 var attack_size = 1.0
 var duration = 1.0
 var hit_reset_interval = 0.5
@@ -35,13 +34,6 @@ func _ready():
 	hit_reset_timer.start()
 
 func update_stats():
-	match level:
-		1:
-			damage = 5
-			knockback_amount = 0
-			attack_size = 1.0
-			duration = 1.0
-	
 	scale = Vector2.ONE * attack_size
 
 func setup_breath(direction: Vector2):

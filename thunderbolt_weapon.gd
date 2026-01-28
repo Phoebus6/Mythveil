@@ -3,9 +3,9 @@ extends Node2D
 @export var bolt_scene: PackedScene = preload("res://Player/Attack/thunderbolt.tscn")
 @export var level := 1
 @export var attack_cooldown := 3.0
-@export var damage := 6
-@export var bounce_count := 2
-@export var base_ammo := 1
+@export var damage := 6.0
+@export var bounce_count := 2.0
+@export var base_ammo := 1.0
 @export var local_crit_chance := 0.1
 @export var local_crit_damage := 0.3
 

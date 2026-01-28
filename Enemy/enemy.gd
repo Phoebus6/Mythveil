@@ -6,10 +6,12 @@ extends CharacterBody2D
 @export var experience = 1
 var knockback = Vector2.ZERO
 
-# --- NEW VARIABLES ---
+# --- MODIFIERS ---
 var speed_modifier = 1.0
+var damage_output_modifier = 1.0 # The variable Hitbox reads!
 var slow_timer: Timer
-# ---------------------
+var weaken_timer: Timer
+# -----------------
 
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var sprite: Sprite2D = $Sprite2D
@@ -25,18 +27,23 @@ func _ready():
 	if hurtbox and not hurtbox.hurt.is_connected(_on_hurt_box_hurt):
 		hurtbox.hurt.connect(_on_hurt_box_hurt)
 	
-	# --- NEW: Setup Slow Timer dynamically ---
+	# --- TIMERS ---
 	slow_timer = Timer.new()
 	slow_timer.one_shot = true
 	slow_timer.timeout.connect(_on_slow_timeout)
 	add_child(slow_timer)
-	# -----------------------------------------
+	
+	weaken_timer = Timer.new()
+	weaken_timer.one_shot = true
+	weaken_timer.timeout.connect(_on_weaken_timeout)
+	add_child(weaken_timer)
+	# --------------
 
 func _physics_process(delta):
 	knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery)
 	var direction = global_position.direction_to(player.global_position)
 	
-	# --- UPDATED: Apply Speed Modifier ---
+	# Apply Slow
 	velocity = direction * movement_speed * speed_modifier
 	velocity += knockback
 	move_and_slide()
@@ -46,17 +53,27 @@ func _physics_process(delta):
 	elif direction.x < -0.1:
 		sprite.flip_h = false
 
-# --- NEW FUNCTIONS ---
+# --- DEBUFF FUNCTIONS ---
 func apply_slow(amount: float, duration: float):
-	# Amount should be between 0.0 and 1.0 (e.g. 0.2 is a 20% slow)
 	speed_modifier = 1.0 - amount
-	
-	# Restart the timer. If already slowed, this extends the duration.
 	slow_timer.start(duration)
+	# Optional: Visual (Blue)
+	# sprite.modulate = Color(0.8, 0.8, 1.0) 
 
 func _on_slow_timeout():
 	speed_modifier = 1.0
-# ---------------------
+	# sprite.modulate = Color.WHITE
+
+func apply_weaken(amount: float, duration: float):
+	damage_output_modifier = 1.0 - amount
+	weaken_timer.start(duration)
+	# Optional: Visual (Grey/Purple)
+	sprite.modulate = Color(0.7, 0.6, 0.8) 
+
+func _on_weaken_timeout():
+	damage_output_modifier = 1.0
+	sprite.modulate = Color.WHITE
+# ------------------------
 
 func death():
 	var new_gem = exp_gem.instantiate()
@@ -66,14 +83,13 @@ func death():
 	GameEvents.enemy_died.emit(global_position)
 	queue_free()
 
-
 func _on_hurt_box_hurt(damage, angle, knockback_amount):
 	hp -= damage
 	knockback = angle * knockback_amount
 	
 	var popup = damage_num_scene.instantiate()
 	popup.position = global_position
-	popup.set_values(damage, false) # 'false' for crit until we fix the pipeline
+	popup.set_values(damage, false)
 	get_tree().current_scene.call_deferred("add_child", popup)
 	
 	if hp <= 0:

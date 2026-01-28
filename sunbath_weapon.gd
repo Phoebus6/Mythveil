@@ -54,5 +54,4 @@ func apply_upgrade(stat: int, value: float):
 		GameEnums.Stat.AREA:
 			attack_size += value
 			
-	# Update the live aura immediately
 	refresh_instance_stats()

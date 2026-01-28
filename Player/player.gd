@@ -12,6 +12,9 @@ var attack_count_modifier: float = 0.0
 var summon_count_modifier: float = 0.0 
 var global_crit_chance: float = 0.0
 var global_crit_damage: float = 0.0
+var damage_reduction_modifier: float = 0.0
+var temp_damage_reduction = 0.0
+
 
 @export var starting_weapon: PackedScene = preload("res://Player/Attack/argus_eyes_weapon.tscn")
 
@@ -100,9 +103,12 @@ func _on_enemy_detection_area_body_exited(body: Node2D) -> void:
 		enemy_close.erase(body)
 
 func _on_hurt_box_hurt(damage, _angle, _knockback):
-	hp -= damage
+	var total_reduction = damage_reduction_modifier + temp_damage_reduction
+	total_reduction = min(0.9, total_reduction)
+	var final_damage = damage * (1.0 - total_reduction)
+	hp -= final_damage
 	health_changed.emit(hp, max_hp)
-	player_hit.emit(damage)
+	player_hit.emit(final_damage)
 	if hp <= 0:
 		get_tree().quit()
 
@@ -126,6 +132,10 @@ func _on_level_up(new_level: int):
 func set_exp_bar(set_value = 1, set_max_value = 100):
 	experience_bar.max_value = set_max_value
 	experience_bar.value = set_value
+
+func heal(amount):
+	hp = min(hp + amount, max_hp)
+	health_changed.emit(hp, max_hp)
 
 func apply_global_stat(stat: int, value: float):
 	match stat:
