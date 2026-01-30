@@ -15,9 +15,12 @@ var green_regen_rate = 5.0 # HP per second
 
 @onready var blue_aura = $BlueAura
 var blue_active = false
-var blue_duration = 6.0
+var blue_duration = 10.1
 var blue_damage = 5.0
 var blue_tick_timer = 0.0
+
+@onready var purple_aura = $PurpleAura
+var purple_duration = 4.0
 
 # Settings
 var damage_free_timer = 0.0 # Tracks how long since last hit (for Green)
@@ -36,6 +39,15 @@ func _ready():
 	green_timer.one_shot = true
 	green_timer.timeout.connect(_on_green_end)
 	add_child(green_timer)
+	
+	
+	
+	
+	
+	charge_blue = 100.0
+	charge_green = 100.0
+	charge_purple = 100.0
+
 
 func _physics_process(delta):
 	if not is_instance_valid(player): return
@@ -61,9 +73,11 @@ func _physics_process(delta):
 	
 	if blue_active:
 		# Manual Damage Tick Logic
+		if blue_aura:
+			blue_aura.global_position = player.global_position
 		blue_tick_timer -= delta
 		if blue_tick_timer <= 0:
-			blue_tick_timer = 0.5 # Tick every 0.5s
+			blue_tick_timer = 2.0 # Tick every 2.0s
 			pulse_blue_damage()
 
 # --- TRIGGER CALLBACKS ---
@@ -80,7 +94,7 @@ func _on_exp_collected(amount):
 
 func _on_player_hit(damage):
 	# BLUE Trigger (Gain charge on hit)
-	charge_blue += damage * 2.0 
+	charge_blue += damage * 3.0 
 	
 	# GREEN Trigger (Reset safety timer)
 	damage_free_timer = 0.0
@@ -95,6 +109,37 @@ func clamp_charges():
 	charge_blue = min(charge_blue, 100.0)
 	charge_purple = min(charge_purple, 100.0)
 
+func try_activate_blessing(index: int) -> bool:
+	match index:
+		0: # RED
+			if charge_red >= 100:
+				#activate_red()
+				charge_red = 0.0
+				return true
+		1: # ORANGE
+			if charge_orange >= 100:
+				# activate_orange() # Not implemented yet
+				charge_orange = 0.0 # Consume charge anyway for test
+				return true
+		2: # YELLOW
+			if charge_yellow >= 100:
+				# activate_yellow()
+				charge_yellow = 0.0
+				return true
+		3: # GREEN
+			if charge_green >= 100:
+				activate_green()
+				return true
+		4: # BLUE
+			if charge_blue >= 100:
+				activate_blue()
+				return true
+		5: # PURPLE
+			if charge_purple >= 100:
+				activate_purple()
+				return true
+				
+	return false
 
 func activate_green():
 	if charge_green < 100: return
@@ -103,14 +148,14 @@ func activate_green():
 	green_active = true
 	
 	player.heal(50)
-	player.temp_damage_reduction += 0.2 # +20% Resistance
+	player.temp_damage_reduction += 0.3 # +30% Resistance
 	
 	green_timer.start(green_duration)
 	print("Green Blessing Active!")
 
 func _on_green_end():
 	green_active = false
-	player.temp_damage_reduction -= 0.2 # Remove Buff
+	player.temp_damage_reduction -= 0.3 # Remove Buff
 	print("Green Blessing Ended")
 
 func activate_blue():
@@ -121,6 +166,7 @@ func activate_blue():
 	# Enable Aura
 	blue_aura.monitoring = true
 	blue_aura.visible = true
+	blue_tick_timer = 0.0
 	
 	# Start Duration Timer (reuse a timer or create one)
 	get_tree().create_timer(blue_duration).timeout.connect(_on_blue_end)
@@ -129,7 +175,7 @@ func pulse_blue_damage():
 	# Get all enemies currently in the aura
 	var enemies = blue_aura.get_overlapping_bodies() # or areas depending on setup
 	for body in enemies:
-		if body.is_in_group("enemy"):
+		if body.is_in_group("enemies"):
 			# Apply Damage
 			if body.has_method("take_damage"):
 				body.take_damage(blue_damage)
@@ -137,11 +183,62 @@ func pulse_blue_damage():
 			# Apply Debuffs (Slow/Weaken)
 			# Assuming enemy has these functions from our previous work
 			if body.has_method("apply_slow"):
-				body.apply_slow(0.4, 1.0) # 40% Slow, refreshed every tick
+				body.apply_slow(0.6, 3.0) # 60% Slow, refreshed every tick
 			if body.has_method("apply_weaken"):
-				body.apply_weaken(0.2, 1.0) # -20% Damage dealt
+				body.apply_weaken(0.3, 3.0) # -30% Damage dealt
 
 func _on_blue_end():
 	blue_active = false
 	blue_aura.monitoring = false
 	blue_aura.visible = false
+
+func activate_purple():
+	if charge_purple < 100: return
+	charge_purple = 0.0
+	
+	# 1. Enter Statue Mode
+	player.is_statue_active = true
+	player.damage_absorbed = 0.0 # Reset counter
+	player.modulate = Color(0.5, 0, 1, 0.8) # Turn Purple/Ghostly
+	
+	print("Purple Active! Damage is being absorbed.")
+	
+	# 2. Wait for Duration
+	get_tree().create_timer(purple_duration).timeout.connect(_on_purple_end)
+
+func _on_purple_end():
+	print("Purple End! Releasing Shockwave: ", player.damage_absorbed)
+	
+	# 3. Release the Shockwave
+	fire_purple_shockwave(player.damage_absorbed * 1.0) # 100% return
+	
+	# 4. Reset Player
+	player.is_statue_active = false
+	player.modulate = Color.WHITE
+
+func fire_purple_shockwave(damage_amount):
+	# Enable the Area2D for one frame to hit everything
+	purple_aura.global_position = player.global_position
+	purple_aura.visible = true
+	purple_aura.monitoring = true
+	
+	# Get enemies
+	# We need to wait a tiny bit for physics to register overlaps
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	
+	var enemies = purple_aura.get_overlapping_bodies()
+	for body in enemies:
+		if body.is_in_group("enemy") or body.is_in_group("enemies"):
+			# Deal Damage
+			if body.has_method("take_damage"):
+				body.take_damage(damage_amount)
+			
+			# Apply MASSIVE Knockback
+			var dir = (body.global_position - player.global_position).normalized()
+			if "knockback" in body:
+				body.knockback = dir * 300.0 # Huge push
+	
+	# Hide Aura
+	purple_aura.monitoring = false
+	purple_aura.visible = false

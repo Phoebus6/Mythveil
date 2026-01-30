@@ -14,6 +14,8 @@ var global_crit_chance: float = 0.0
 var global_crit_damage: float = 0.0
 var damage_reduction_modifier: float = 0.0
 var temp_damage_reduction = 0.0
+var is_statue_active = false
+var damage_absorbed = 0.0
 
 
 @export var starting_weapon: PackedScene = preload("res://Player/Attack/argus_eyes_weapon.tscn")
@@ -32,6 +34,7 @@ var relics: Array = []
 @onready var gui_layer = $GUILayer
 @onready var experience_bar: TextureProgressBar = %ExperienceBar
 @onready var label_level: Label = %LabelLevel
+var damage_num_scene = preload("res://Utility/damage_number.tscn")
 
 signal health_changed(current, max)
 signal exp_collected(amount)
@@ -59,6 +62,12 @@ func _physics_process(_delta):
 	movement()
 
 func movement():
+	
+	if is_statue_active:
+		velocity = Vector2.ZERO # Force stop
+		# Optional: Play "Idle" animation to prevent running in place
+		return 
+		
 	var mov = Vector2(
 		Input.get_action_strength("input_right") - Input.get_action_strength("input_left"),
 		Input.get_action_strength("input_down") - Input.get_action_strength("input_up")
@@ -103,6 +112,14 @@ func _on_enemy_detection_area_body_exited(body: Node2D) -> void:
 		enemy_close.erase(body)
 
 func _on_hurt_box_hurt(damage, _angle, _knockback):
+	
+	if is_statue_active:
+		# ABSORB DAMAGE
+		damage_absorbed += damage
+		damage_absorbed = min(damage_absorbed, 999.0) # Cap at 999
+		# Show "Absorbed!" text or play sound here
+		return # Stop here, do not subtract HP
+	
 	var total_reduction = damage_reduction_modifier + temp_damage_reduction
 	total_reduction = min(0.9, total_reduction)
 	var final_damage = damage * (1.0 - total_reduction)
@@ -134,8 +151,18 @@ func set_exp_bar(set_value = 1, set_max_value = 100):
 	experience_bar.value = set_value
 
 func heal(amount):
-	hp = min(hp + amount, max_hp)
+	var healed_amount = min(amount, max_hp - hp) # Calculate actual healing done
+	if healed_amount <= 0: return # Don't show text if full HP
+	
+	hp += healed_amount
 	health_changed.emit(hp, max_hp)
+	
+	# --- SPAWN TEXT ---
+	if healed_amount >= 1.0:
+		var popup = damage_num_scene.instantiate()
+		popup.position = global_position + Vector2(0, -30)
+		popup.set_values(healed_amount, false, true)
+		get_tree().current_scene.call_deferred("add_child", popup)
 
 func apply_global_stat(stat: int, value: float):
 	match stat:

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cvm1d5vxqdrh6"]
+
+[ext_resource type="Script" uid="uid://c1qd1tp3m8sia" path="res://nikes_blessing.gd" id="1_kbf7u"]
+[ext_resource type="Texture2D" uid="uid://bu0477e87acqh" path="res://Textures/Items/Nike's Blessings/blueaura.png" id="2_h6qnv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kbf7u"]
+radius = 72.0
+
+[node name="NikesBlessing" type="Node" unique_id=135005565]
+script = ExtResource("1_kbf7u")
+
+[node name="BlueAura" type="Area2D" parent="." unique_id=718300267]
+visible = false
+z_index = -1
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlueAura" unique_id=2095419668]
+shape = SubResource("CircleShape2D_kbf7u")
+
+[node name="Sprite2D" type="Sprite2D" parent="BlueAura" unique_id=621819037]
+scale = Vector2(0.18874998, 0.18874998)
+texture = ExtResource("2_h6qnv")

@@ -1,16 +1,38 @@
-[gd_scene load_steps=3 format=3 uid="uid://cvm1d5vxqdrh6"]
+[gd_scene format=3 uid="uid://cvm1d5vxqdrh6"]
 
 [ext_resource type="Script" uid="uid://c1qd1tp3m8sia" path="res://nikes_blessing.gd" id="1_kbf7u"]
+[ext_resource type="Texture2D" uid="uid://bu0477e87acqh" path="res://Textures/Items/Nike's Blessings/blueaura.png" id="2_h6qnv"]
+[ext_resource type="Texture2D" uid="uid://df74k81v7hw11" path="res://Textures/Items/Nike's Blessings/purpleaura.png" id="3_m2xlq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kbf7u"]
 radius = 72.0
 
-[node name="Nike\'s Blessing" type="Node"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_h6qnv"]
+radius = 9.403717
+
+[node name="NikesBlessing" type="Node" unique_id=135005565]
 script = ExtResource("1_kbf7u")
 
-[node name="BlueAura" type="Area2D" parent="."]
+[node name="BlueAura" type="Area2D" parent="." unique_id=718300267]
 visible = false
+z_index = -1
+scale = Vector2(1.7599981, 1.7599981)
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BlueAura"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlueAura" unique_id=2095419668]
 shape = SubResource("CircleShape2D_kbf7u")
+
+[node name="Sprite2D" type="Sprite2D" parent="BlueAura" unique_id=621819037]
+scale = Vector2(0.18874998, 0.18874998)
+texture = ExtResource("2_h6qnv")
+
+[node name="PurpleAura" type="Area2D" parent="." unique_id=1634371680]
+visible = false
+scale = Vector2(15.959998, 15.959998)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PurpleAura" unique_id=1218300759]
+shape = SubResource("CircleShape2D_h6qnv")
+
+[node name="Sprite2D" type="Sprite2D" parent="PurpleAura" unique_id=379327169]
+scale = Vector2(0.025062641, 0.025062641)
+texture = ExtResource("3_m2xlq")

@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://bowysj8j5cd4v"]
+[gd_scene format=3 uid="uid://bowysj8j5cd4v"]
 
 [ext_resource type="Script" uid="uid://c20rhx3h56g85" path="res://Utility/nike's_blessing_selection.gd" id="1_ftqju"]
 
-[node name="Nike\'s Blessing Selection" type="CanvasLayer"]
+[node name="Nike\'s Blessing Selection" type="CanvasLayer" unique_id=1687964695]
 process_mode = 3
 script = ExtResource("1_ftqju")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=654602400]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,14 +15,14 @@ grow_vertical = 2
 theme_override_constants/separation = 3
 alignment = 1
 
-[node name="Blessing Card" type="PanelContainer" parent="HBoxContainer"]
+[node name="RedCard" type="PanelContainer" parent="HBoxContainer" unique_id=473735546]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/RedCard" unique_id=1333648983]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HBoxContainer/Blessing Card"]
+[node name="Title" type="Label" parent="HBoxContainer/RedCard" unique_id=1122079679]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
@@ -30,25 +30,25 @@ text = "Wrath of the Victor"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="HBoxContainer/Blessing Card"]
+[node name="Description" type="Label" parent="HBoxContainer/RedCard" unique_id=1883825605]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 8
 text = "test 23242142141"
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Blessing Card"]
+[node name="Button" type="Button" parent="HBoxContainer/RedCard" unique_id=384331985]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Blessing Card2" type="PanelContainer" parent="HBoxContainer"]
+[node name="OrangeCard" type="PanelContainer" parent="HBoxContainer" unique_id=1665807956]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card2"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/OrangeCard" unique_id=215532758]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HBoxContainer/Blessing Card2"]
+[node name="Title" type="Label" parent="HBoxContainer/OrangeCard" unique_id=2129274430]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
@@ -56,25 +56,25 @@ text = "Fleetfoot Triumph"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="HBoxContainer/Blessing Card2"]
+[node name="Description" type="Label" parent="HBoxContainer/OrangeCard" unique_id=872614702]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 8
 text = "test 23242142141"
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Blessing Card2"]
+[node name="Button" type="Button" parent="HBoxContainer/OrangeCard" unique_id=1969098004]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Blessing Card3" type="PanelContainer" parent="HBoxContainer"]
+[node name="YellowCard" type="PanelContainer" parent="HBoxContainer" unique_id=1847446191]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card3"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/YellowCard" unique_id=1464510548]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HBoxContainer/Blessing Card3"]
+[node name="Title" type="Label" parent="HBoxContainer/YellowCard" unique_id=207894034]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
@@ -82,25 +82,25 @@ text = "Radiance of Glory"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="HBoxContainer/Blessing Card3"]
+[node name="Description" type="Label" parent="HBoxContainer/YellowCard" unique_id=523449753]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 8
 text = "test 23242142141"
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Blessing Card3"]
+[node name="Button" type="Button" parent="HBoxContainer/YellowCard" unique_id=691096887]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Blessing Card4" type="PanelContainer" parent="HBoxContainer"]
+[node name="GreenCard" type="PanelContainer" parent="HBoxContainer" unique_id=1839345510]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card4"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/GreenCard" unique_id=916330030]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HBoxContainer/Blessing Card4"]
+[node name="Title" type="Label" parent="HBoxContainer/GreenCard" unique_id=1891397383]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
@@ -108,25 +108,25 @@ text = "Will of the Unbroken"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="HBoxContainer/Blessing Card4"]
+[node name="Description" type="Label" parent="HBoxContainer/GreenCard" unique_id=637944519]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 8
 text = "test 23242142141"
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Blessing Card4"]
+[node name="Button" type="Button" parent="HBoxContainer/GreenCard" unique_id=453614707]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Blessing Card5" type="PanelContainer" parent="HBoxContainer"]
+[node name="BlueCard" type="PanelContainer" parent="HBoxContainer" unique_id=659909334]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card5"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/BlueCard" unique_id=929738607]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HBoxContainer/Blessing Card5"]
+[node name="Title" type="Label" parent="HBoxContainer/BlueCard" unique_id=123081555]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
@@ -134,25 +134,25 @@ text = "Abyssal Dominion"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="HBoxContainer/Blessing Card5"]
+[node name="Description" type="Label" parent="HBoxContainer/BlueCard" unique_id=341425774]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 8
 text = "test 23242142141"
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Blessing Card5"]
+[node name="Button" type="Button" parent="HBoxContainer/BlueCard" unique_id=797485364]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Blessing Card6" type="PanelContainer" parent="HBoxContainer"]
+[node name="PurpleCard" type="PanelContainer" parent="HBoxContainer" unique_id=1683930789]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Blessing Card6"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/PurpleCard" unique_id=1049573251]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="HBoxContainer/Blessing Card6"]
+[node name="Title" type="Label" parent="HBoxContainer/PurpleCard" unique_id=2073641697]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
@@ -160,18 +160,18 @@ text = "Shade of Inevitability"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Description" type="Label" parent="HBoxContainer/Blessing Card6"]
+[node name="Description" type="Label" parent="HBoxContainer/PurpleCard" unique_id=374246068]
 custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 8
 text = "test 23242142141"
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="HBoxContainer/Blessing Card6"]
+[node name="Button" type="Button" parent="HBoxContainer/PurpleCard" unique_id=1537855940]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=425297259]
 offset_left = 639.0
 offset_right = 639.0
 offset_bottom = 360.0
