@@ -53,8 +53,8 @@ func _on_area_entered(area: Area2D) -> void:
 				if enemy.has_method("apply_slow"):
 					enemy.apply_slow(area.slow_amount, slow_duration)
 			# -----------------------
-
-			emit_signal("hurt", damage, angle, knockback)
+			if enemy.has_method("take_damage"):
+				enemy.take_damage(damage)
 			
 			if area.has_method("enemy_hit"):
 				area.enemy_hit(1, enemy_id)

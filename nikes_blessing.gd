@@ -47,6 +47,7 @@ func _ready():
 	charge_blue = 100.0
 	charge_green = 100.0
 	charge_purple = 100.0
+	charge_red = 100.0
 
 
 func _physics_process(delta):
@@ -113,7 +114,7 @@ func try_activate_blessing(index: int) -> bool:
 	match index:
 		0: # RED
 			if charge_red >= 100:
-				#activate_red()
+				activate_red()
 				charge_red = 0.0
 				return true
 		1: # ORANGE
@@ -242,3 +243,12 @@ func fire_purple_shockwave(damage_amount):
 	# Hide Aura
 	purple_aura.monitoring = false
 	purple_aura.visible = false
+
+func activate_red():
+	if charge_red < 100: return
+	charge_red = 0.0
+	player.is_wrath_active = true
+	get_tree().create_timer(10.0).timeout.connect(_on_red_end)
+
+func _on_red_end():
+	player.is_wrath_active = false

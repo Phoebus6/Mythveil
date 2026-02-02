@@ -16,6 +16,7 @@ var damage_reduction_modifier: float = 0.0
 var temp_damage_reduction = 0.0
 var is_statue_active = false
 var damage_absorbed = 0.0
+var is_wrath_active = false
 
 
 @export var starting_weapon: PackedScene = preload("res://Player/Attack/argus_eyes_weapon.tscn")

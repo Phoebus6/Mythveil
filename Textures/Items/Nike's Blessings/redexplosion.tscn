@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://3ln7e1vp2875"]
+
+[ext_resource type="Texture2D" uid="uid://df74k81v7hw11" path="res://Textures/Items/Nike's Blessings/purpleaura.png" id="1_lu508"]
+[ext_resource type="Script" uid="uid://dw05qpq2uxrh5" path="res://Textures/Items/Nike's Blessings/redexplosion.gd" id="1_y67di"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y67di"]
+radius = 28.01785
+
+[node name="Red Explosion" type="Area2D" unique_id=2079312235]
+script = ExtResource("1_y67di")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=479774278]
+shape = SubResource("CircleShape2D_y67di")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=965106324]
+scale = Vector2(-0.08000177, -0.08000177)
+texture = ExtResource("1_lu508")
