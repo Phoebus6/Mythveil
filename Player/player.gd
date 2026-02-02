@@ -19,7 +19,7 @@ var damage_absorbed = 0.0
 var is_wrath_active = false
 
 
-@export var starting_weapon: PackedScene = preload("res://Player/Attack/argus_eyes_weapon.tscn")
+@export var starting_weapon: PackedScene = preload("res://Player/Attack/thunderbolt_weapon.tscn")
 
 
 @onready var sprite: Sprite2D = $Sprite2D

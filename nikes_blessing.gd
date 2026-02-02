@@ -22,6 +22,8 @@ var blue_tick_timer = 0.0
 @onready var purple_aura = $PurpleAura
 var purple_duration = 4.0
 
+var red_timer: Timer
+
 # Settings
 var damage_free_timer = 0.0 # Tracks how long since last hit (for Green)
 
@@ -39,6 +41,10 @@ func _ready():
 	green_timer.one_shot = true
 	green_timer.timeout.connect(_on_green_end)
 	add_child(green_timer)
+	red_timer = Timer.new()
+	red_timer.one_shot = true
+	red_timer.timeout.connect(_on_red_end)
+	add_child(red_timer)
 	
 	
 	
@@ -248,7 +254,7 @@ func activate_red():
 	if charge_red < 100: return
 	charge_red = 0.0
 	player.is_wrath_active = true
-	get_tree().create_timer(10.0).timeout.connect(_on_red_end)
+	red_timer.start(10.0)
 
 func _on_red_end():
 	player.is_wrath_active = false

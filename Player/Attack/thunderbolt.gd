@@ -77,9 +77,8 @@ func apply_damage(enemy):
 		is_crit = true
 		# Optional: Spawn "CRIT!" text here later
 	
-	if enemy.has_method("_on_hurt_box_hurt"):
-		# Pass final_damage instead of 'damage'
-		enemy._on_hurt_box_hurt(final_damage, Vector2.ZERO, 0)
+	if enemy.has_method("take_damage"):
+		enemy.take_damage(final_damage)
 
 func chain_to_next():
 	if not is_instance_valid(target_node): return
