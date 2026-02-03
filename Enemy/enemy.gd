@@ -117,28 +117,14 @@ func death():
 	queue_free()
 
 func _on_hurt_box_hurt(damage, angle, knockback_amount):
-	hp -= damage
 	knockback = angle * knockback_amount
-	
-	var popup = damage_num_scene.instantiate()
-	popup.position = global_position
-	popup.set_values(damage, false)
-	get_tree().current_scene.call_deferred("add_child", popup)
-	
-	if hp <= 0:
-		death()
 
 func take_damage(amount: float):
 	hp -= amount
 	
-	
-	
-	print("Enemy took damage. Wrath Active: ", player.is_wrath_active)
-	
-	
-	
 	if player.is_wrath_active:
 		apply_burn(3.0, 4.0)
+	
 	# Optional: Show damage number
 	var popup = damage_num_scene.instantiate()
 	popup.position = global_position
