@@ -1,8 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dasjnr0yl003h"]
+[gd_scene format=3 uid="uid://dasjnr0yl003h"]
 
 [ext_resource type="Script" uid="uid://ctbqfdqaf1aae" path="res://Utility/enemy_spawner.gd" id="1_v14hi"]
 [ext_resource type="Script" uid="uid://byn8exu7vmyd" path="res://Utility/spawn_info.gd" id="2_5yyhq"]
-[ext_resource type="PackedScene" uid="uid://r842kt0lhlnj" path="res://Enemy/enemy.tscn" id="3_nn1td"]
+[ext_resource type="PackedScene" uid="uid://r842kt0lhlnj" path="res://Enemy/enemy_kobold_weak.tscn" id="3_nn1td"]
 
 [sub_resource type="Resource" id="Resource_k354k"]
 script = ExtResource("2_5yyhq")

@@ -126,7 +126,7 @@ func try_activate_blessing(index: int) -> bool:
 		1: # ORANGE
 			if charge_orange >= 100:
 				# activate_orange() # Not implemented yet
-				charge_orange = 0.0 # Consume charge anyway for test
+				charge_orange = 0.0
 				return true
 		2: # YELLOW
 			if charge_yellow >= 100:

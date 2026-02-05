@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bd38vx8j27iwh"]
+
+[ext_resource type="Script" uid="uid://c45cml316d64h" path="res://Enemy/enemy_charging.gd" id="1_pdf7b"]
+[ext_resource type="Texture2D" uid="uid://buqkooeaxed5w" path="res://Textures/Enemy/juggernaut.png" id="2_82ils"]
+[ext_resource type="PackedScene" uid="uid://brkh7newta0u7" path="res://Utility/hurt_box.tscn" id="3_suvo8"]
+[ext_resource type="PackedScene" uid="uid://cr4jcuka8im4j" path="res://Utility/hit_box.tscn" id="4_4g63l"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_px1sc"]
+radius = 5.0
+height = 18.0
+
+[sub_resource type="Animation" id="Animation_am0pq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_px1sc"]
+resource_name = "walk"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eqilm"]
+_data = {
+&"RESET": SubResource("Animation_am0pq"),
+&"walk": SubResource("Animation_px1sc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6jha"]
+size = Vector2(23, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glvfu"]
+size = Vector2(15, 24)
+
+[node name="enemy_kobold_weak" type="CharacterBody2D" unique_id=130220290 groups=["enemies"]]
+scale = Vector2(1.2399994, 1.2399994)
+collision_layer = 5
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_pdf7b")
+charge_speed_mult = 5.0
+movement_speed = 25.0
+hp = 15.0
+knockback_recovery = 2.0
+experience = 3
+base_damage = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220707413]
+texture = ExtResource("2_82ils")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1211019888]
+shape = SubResource("CapsuleShape2D_px1sc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=773032916]
+libraries/ = SubResource("AnimationLibrary_eqilm")
+
+[node name="HurtBox" parent="." unique_id=1783103517 instance=ExtResource("3_suvo8")]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_m6jha")
+
+[node name="DisableTimer" parent="HurtBox" index="1"]
+wait_time = 0.05
+
+[node name="HitBox" parent="." unique_id=1591032944 instance=ExtResource("4_4g63l")]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_glvfu")
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+
+[editable path="HurtBox"]
+[editable path="HitBox"]

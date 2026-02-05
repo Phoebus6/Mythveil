@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var base_damage = 1
+var base_damage = 0.0
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var disableTimer: Timer = $DisableHitBoxTimer
 

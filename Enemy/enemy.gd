@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var hp = 10.0
 @export var knockback_recovery = 1.5
 @export var experience = 1
+@export var base_damage = 1.0
 var knockback = Vector2.ZERO
 
 # --- MODIFIERS ---
@@ -28,9 +29,12 @@ var damage_num_scene = preload("res://Utility/damage_number.tscn")
 
 func _ready():
 	anim.play("walk")
+	var hitbox = $HitBox
 	var hurtbox = $HurtBox 
 	if hurtbox and not hurtbox.hurt.is_connected(_on_hurt_box_hurt):
 		hurtbox.hurt.connect(_on_hurt_box_hurt)
+	
+	hitbox.base_damage = base_damage
 	
 	# --- TIMERS ---
 	slow_timer = Timer.new()
