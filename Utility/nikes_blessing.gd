@@ -13,12 +13,14 @@ var green_active = false
 var green_duration = 8.0
 var green_regen_rate = 5.0 # HP per second
 
+var blue_timer: Timer
 @onready var blue_aura = $BlueAura
 var blue_active = false
 var blue_duration = 10.1
 var blue_damage = 5.0
 var blue_tick_timer = 0.0
 
+var purple_timer: Timer
 @onready var purple_aura = $PurpleAura
 var purple_duration = 4.0
 
@@ -41,12 +43,21 @@ func _ready():
 	green_timer.one_shot = true
 	green_timer.timeout.connect(_on_green_end)
 	add_child(green_timer)
+	
 	red_timer = Timer.new()
 	red_timer.one_shot = true
 	red_timer.timeout.connect(_on_red_end)
 	add_child(red_timer)
 	
+	blue_timer = Timer.new()
+	blue_timer.one_shot = true
+	blue_timer.timeout.connect(_on_blue_end)
+	add_child(blue_timer)
 	
+	purple_timer = Timer.new()
+	purple_timer.one_shot = true
+	purple_timer.timeout.connect(_on_purple_end)
+	add_child(purple_timer)
 	
 	
 	
@@ -174,9 +185,7 @@ func activate_blue():
 	blue_aura.monitoring = true
 	blue_aura.visible = true
 	blue_tick_timer = 0.0
-	
-	# Start Duration Timer (reuse a timer or create one)
-	get_tree().create_timer(blue_duration).timeout.connect(_on_blue_end)
+	blue_timer.start(blue_duration)
 
 func pulse_blue_damage():
 	# Get all enemies currently in the aura
@@ -208,10 +217,7 @@ func activate_purple():
 	player.damage_absorbed = 0.0 # Reset counter
 	player.modulate = Color(0.5, 0, 1, 0.8) # Turn Purple/Ghostly
 	
-	print("Purple Active! Damage is being absorbed.")
-	
-	# 2. Wait for Duration
-	get_tree().create_timer(purple_duration).timeout.connect(_on_purple_end)
+	purple_timer.start(purple_duration)
 
 func _on_purple_end():
 	print("Purple End! Releasing Shockwave: ", player.damage_absorbed)

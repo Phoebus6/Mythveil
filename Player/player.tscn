@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dw0rulg48jw2x" path="res://Textures/GUI/healthbar.png" id="8_x3vf3"]
 [ext_resource type="Texture2D" uid="uid://ni15ld0itmvf" path="res://Textures/GUI/health.png" id="9_apopc"]
 [ext_resource type="PackedScene" uid="uid://bowysj8j5cd4v" path="res://Utility/nike's_blessing_selection.tscn" id="10_5htga"]
-[ext_resource type="PackedScene" uid="uid://cvm1d5vxqdrh6" path="res://Utility/nikes_blessing.tscn" id="11_apopc"]
+[ext_resource type="PackedScene" uid="uid://cvm1d5vxqdrh6" path="res://nikes_blessing.tscn" id="11_apopc"]
+
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
 radius = 5.0

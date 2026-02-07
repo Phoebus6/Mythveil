@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b612xna3gh1ab" path="res://Enemy/enemy_golem.tscn" id="6_eidgh"]
 [ext_resource type="PackedScene" uid="uid://dpwt1nxapdp22" path="res://Enemy/enemy_fast.tscn" id="7_oe8m4"]
 [ext_resource type="PackedScene" uid="uid://bd38vx8j27iwh" path="res://Enemy/enemy_charging.tscn" id="8_w47uh"]
+[ext_resource type="PackedScene" uid="uid://binb632fy1l12" path="res://Enemy/enemy_ghost.tscn" id="9_lo5ox"]
 
 [sub_resource type="Resource" id="Resource_eidgh"]
 script = ExtResource("3_bkhv4")
@@ -54,6 +55,13 @@ enemy_num = 1
 enemy_spawn_delay = 5
 metadata/_custom_type_script = "uid://byn8exu7vmyd"
 
+[sub_resource type="Resource" id="Resource_0wqet"]
+script = ExtResource("3_bkhv4")
+time_end = 90
+enemy = ExtResource("9_lo5ox")
+enemy_num = 5
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
 [node name="World" type="Node2D" unique_id=561806752]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1423921504]
@@ -65,7 +73,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 4000, 4000)
 
 [node name="EnemySpawner" parent="." unique_id=147258561 instance=ExtResource("3_j8job")]
-spawns = Array[ExtResource("3_bkhv4")]([SubResource("Resource_eidgh"), SubResource("Resource_oe8m4"), SubResource("Resource_w47uh"), SubResource("Resource_lo5ox"), SubResource("Resource_h2aik")])
+spawns = Array[ExtResource("3_bkhv4")]([SubResource("Resource_eidgh"), SubResource("Resource_oe8m4"), SubResource("Resource_w47uh"), SubResource("Resource_lo5ox"), SubResource("Resource_h2aik"), SubResource("Resource_0wqet")])
 
 [node name="Loot" type="Node2D" parent="." unique_id=691854143 groups=["loot"]]
 
