@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://w4qgfi67qvo4"]
+[gd_scene format=3 uid="uid://w4qgfi67qvo4"]
 
-[ext_resource type="Script" uid="uid://vsd4hjr2ib7d" path="res://sunbath_weapon.gd" id="1_ior0l"]
+[ext_resource type="Script" uid="uid://vsd4hjr2ib7d" path="res://Player/Attack/sunbath_weapon.gd" id="1_ior0l"]
 
-[node name="SunbathWeapon" type="Node2D"]
+[node name="SunbathWeapon" type="Node2D" unique_id=2065688625]
 script = ExtResource("1_ior0l")

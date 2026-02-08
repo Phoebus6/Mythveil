@@ -12,6 +12,7 @@ var sunbath_instance = null
 
 func init(_player: Node2D):
 	player = _player
+	player.stats_updated.connect(refresh_instance_stats)
 	spawn_sunbath()
 
 func spawn_sunbath():

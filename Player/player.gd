@@ -40,6 +40,7 @@ var damage_num_scene = preload("res://Utility/damage_number.tscn")
 signal health_changed(current, max)
 signal exp_collected(amount)
 signal player_hit(damage_amount)
+signal stats_updated
 
 func _ready():
 	UpgradeManager.player_ref = self
@@ -191,3 +192,5 @@ func apply_global_stat(stat: int, value: float):
 			
 		GameEnums.Stat.CRIT_CHANCE:
 			global_crit_chance += value
+		
+	stats_updated.emit()

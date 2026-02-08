@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://ca1yjxvhfw2rv"]
+[gd_scene format=3 uid="uid://ca1yjxvhfw2rv"]
 
 [ext_resource type="Texture2D" uid="uid://dou5qodcrvcqv" path="res://Textures/Items/Weapons/sword.png" id="1_8n5gr"]
 [ext_resource type="Script" uid="uid://d1ladp0t5kati" path="res://Utility/item_option.gd" id="1_gcekk"]
 
-[node name="ItemOption" type="ColorRect"]
+[node name="ItemOption" type="ColorRect" unique_id=2003159650]
 custom_minimum_size = Vector2(180, 50)
 offset_right = 180.0
 offset_bottom = 50.0
 color = Color(0.560955, 0.560955, 0.560955, 1)
 script = ExtResource("1_gcekk")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=700307134]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
@@ -18,14 +18,14 @@ offset_right = 26.0
 offset_bottom = 26.0
 color = Color(0, 0, 0, 1)
 
-[node name="ItemIcon" type="TextureRect" parent="ColorRect"]
+[node name="ItemIcon" type="TextureRect" parent="ColorRect" unique_id=1325427436]
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 32.0
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("1_8n5gr")
 
-[node name="LabelName" type="Label" parent="."]
+[node name="LabelName" type="Label" parent="." unique_id=1658765614]
 layout_mode = 0
 offset_left = 28.0
 offset_top = -1.0
@@ -33,7 +33,7 @@ offset_right = 75.0
 offset_bottom = 22.0
 text = "Name"
 
-[node name="LabelDesc" type="Label" parent="."]
+[node name="LabelDesc" type="Label" parent="." unique_id=2058512245]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 25.0
@@ -43,14 +43,14 @@ theme_override_font_sizes/font_size = 8
 text = "Description"
 autowrap_mode = 3
 
-[node name="LabelLevel" type="Label" parent="."]
+[node name="LabelLevel" type="Label" parent="." unique_id=1699465425]
 layout_mode = 0
 offset_left = 121.0
 offset_top = 1.0
 offset_right = 175.0
 offset_bottom = 24.0
 
-[node name="LabelRarity" type="Label" parent="."]
+[node name="LabelRarity" type="Label" parent="." unique_id=424111222]
 layout_mode = 0
 offset_left = 110.0
 offset_top = 30.0

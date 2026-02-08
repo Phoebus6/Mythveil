@@ -6,7 +6,7 @@ var current_state = State.SOLID
 # Settings
 @export var solid_duration = 3.0
 @export var ghost_duration = 6.0
-@export var ghost_speed_mult = 0.5 # Slower while ghost
+@export var ghost_speed_mult = 0.5
 
 @onready var hurtbox_col = $HurtBox/CollisionShape2D
 var phase_timer: Timer
