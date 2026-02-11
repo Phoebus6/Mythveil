@@ -59,10 +59,10 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_xejtf")
-hp = 25.0
-knockback_recovery = 2.0
-experience = 3
-base_damage = 3.0
+hp = 50.0
+knockback_recovery = 5.0
+experience = 4
+base_damage = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220707413]
 scale = Vector2(0.8636303, 0.8636303)

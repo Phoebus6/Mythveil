@@ -7,6 +7,7 @@ var experience := 0
 var experience_level := 1
 var collected_experience := 0
 var pending_level_ups := []  # Queue of levels to show UI for
+var exp_cap := 0.0
 
 func _ready():
 	add_to_group("experience_manager")
@@ -48,13 +49,13 @@ func on_level_up_ui_closed():
 		print("No more pending level ups")
 
 func calculate_experience_cap() -> int:
-	var exp_cap = experience_level
+	exp_cap = experience_level
 	if experience_level < 20:
-		exp_cap = experience_level * 5
+		exp_cap = ( experience_level * 5 ) / 2
 	elif experience_level < 40:
-		exp_cap = 95 + (experience_level - 19) * 8
+		exp_cap = ( 95 + (experience_level - 19) * 10 ) / 2
 	else:
-		exp_cap = 255 + (experience_level - 39) * 12
+		exp_cap = ( 255 + (experience_level - 39) * 18 ) / 2
 	return exp_cap
 
 func get_current_level() -> int:

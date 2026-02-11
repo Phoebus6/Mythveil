@@ -30,6 +30,7 @@ radius = 31.0161
 radius = 8.06226
 
 [node name="Player" type="CharacterBody2D" unique_id=1518179774 groups=["player"]]
+collision_layer = 3
 motion_mode = 1
 script = ExtResource("1_4ntmi")
 

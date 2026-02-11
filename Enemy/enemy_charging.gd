@@ -67,12 +67,17 @@ func start_chase():
 func start_prepare():
 	current_state = State.PREPARE
 	# Indicate attack (e.g. Turn Red)
-	modulate = Color(1, 0.5, 0.5) 
+	modulate = Color(0.835, 0.149, 1.0, 1.0) 
 	state_timer.start(charge_prep_time)
 
 func start_charge():
 	current_state = State.CHARGE
-	modulate = Color(1, 0.2, 0.2) # Darker Red
+	modulate = Color(0.603, 0.0, 0.173, 1.0)
+	
+	set_collision_layer_value(1, false)
+	set_collision_mask_value(1, false)
+	set_collision_layer_value(3, false)
+	set_collision_mask_value(3, false)
 	
 	# Lock direction towards player NOW
 	var dir = global_position.direction_to(player.global_position)
@@ -83,6 +88,12 @@ func start_charge():
 func start_cooldown():
 	current_state = State.COOLDOWN
 	modulate = Color.WHITE # Reset Color
+	
+	set_collision_layer_value(1, true)
+	set_collision_mask_value(1, true)
+	set_collision_layer_value(3, true)
+	set_collision_mask_value(3, true)
+	
 	state_timer.start(charge_cooldown)
 
 func _on_state_timer_timeout():

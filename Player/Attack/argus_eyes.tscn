@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dudinyi3agbfi"]
+[gd_scene format=3 uid="uid://dudinyi3agbfi"]
 
 [ext_resource type="Script" uid="uid://biybcrodyfm62" path="res://argus_eyes.gd" id="1_w4pje"]
 [ext_resource type="Texture2D" uid="uid://ckpyjso66w2c7" path="res://Textures/Items/Weapons/Argus Eyes.png" id="2_fsahj"]
@@ -6,26 +6,26 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ch0f6"]
 radius = 17.0
 
-[node name="Argus Eyes" type="CharacterBody2D"]
-collision_layer = 4
-collision_mask = 4
+[node name="Argus Eyes" type="CharacterBody2D" unique_id=2056866636]
+collision_layer = 0
+collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_w4pje")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1173948419]
 scale = Vector2(0.507813, 0.507813)
 texture = ExtResource("2_fsahj")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=449681958]
 
-[node name="DurationTimer" type="Timer" parent="."]
+[node name="DurationTimer" type="Timer" parent="." unique_id=1581717010]
 wait_time = 10.0
 one_shot = true
 
-[node name="AttackTimer" type="Timer" parent="."]
+[node name="AttackTimer" type="Timer" parent="." unique_id=13336940]
 wait_time = 4.0
 autostart = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=770319241]
 position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_ch0f6")

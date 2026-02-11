@@ -12,54 +12,187 @@
 [ext_resource type="PackedScene" uid="uid://bd38vx8j27iwh" path="res://Enemy/enemy_charging.tscn" id="8_w47uh"]
 [ext_resource type="PackedScene" uid="uid://binb632fy1l12" path="res://Enemy/enemy_ghost.tscn" id="9_lo5ox"]
 
-[sub_resource type="Resource" id="Resource_eidgh"]
+[sub_resource type="Resource" id="Resource_lo5ox"]
 script = ExtResource("3_bkhv4")
-time_end = 60
+time_end = 30
 enemy = ExtResource("4_yf0ba")
-enemy_num = 5
+enemy_num = 1
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_h2aik"]
+script = ExtResource("3_bkhv4")
+time_start = 30
+time_end = 90
+enemy = ExtResource("4_yf0ba")
+enemy_num = 3
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_0wqet"]
+script = ExtResource("3_bkhv4")
+time_start = 20
+time_end = 60
+enemy = ExtResource("7_oe8m4")
+enemy_num = 1
 enemy_spawn_delay = 1
 metadata/_custom_type_script = "uid://byn8exu7vmyd"
 
-[sub_resource type="Resource" id="Resource_oe8m4"]
+[sub_resource type="Resource" id="Resource_awrha"]
 script = ExtResource("3_bkhv4")
-time_start = 10
-time_end = 80
-enemy = ExtResource("5_yf0ba")
-enemy_num = 1
-enemy_spawn_delay = 4
-metadata/_custom_type_script = "uid://byn8exu7vmyd"
-
-[sub_resource type="Resource" id="Resource_w47uh"]
-script = ExtResource("3_bkhv4")
-time_start = 20
-time_end = 100
-enemy = ExtResource("6_eidgh")
-enemy_num = 1
-enemy_spawn_delay = 8
-metadata/_custom_type_script = "uid://byn8exu7vmyd"
-
-[sub_resource type="Resource" id="Resource_lo5ox"]
-script = ExtResource("3_bkhv4")
-time_end = 120
+time_start = 60
+time_end = 180
 enemy = ExtResource("7_oe8m4")
 enemy_num = 3
 enemy_spawn_delay = 1
 metadata/_custom_type_script = "uid://byn8exu7vmyd"
 
-[sub_resource type="Resource" id="Resource_h2aik"]
+[sub_resource type="Resource" id="Resource_f23eu"]
 script = ExtResource("3_bkhv4")
-time_start = 10
+time_start = 30
+time_end = 90
+enemy = ExtResource("5_yf0ba")
+enemy_num = 2
+enemy_spawn_delay = 2
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_oeat8"]
+script = ExtResource("3_bkhv4")
+time_start = 90
+time_end = 150
+enemy = ExtResource("5_yf0ba")
+enemy_num = 5
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_5xkvv"]
+script = ExtResource("3_bkhv4")
+time_start = 150
+time_end = 210
+enemy = ExtResource("5_yf0ba")
+enemy_num = 8
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_kcyjf"]
+script = ExtResource("3_bkhv4")
+time_start = 210
+time_end = 300
+enemy = ExtResource("5_yf0ba")
+enemy_num = 15
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_xw5lg"]
+script = ExtResource("3_bkhv4")
+time_start = 20
+time_end = 80
+enemy = ExtResource("9_lo5ox")
+enemy_num = 5
+enemy_spawn_delay = 4
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_0lysu"]
+script = ExtResource("3_bkhv4")
+time_start = 80
+time_end = 120
+enemy = ExtResource("9_lo5ox")
+enemy_num = 10
+enemy_spawn_delay = 4
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_26uyv"]
+script = ExtResource("3_bkhv4")
+time_start = 120
+time_end = 300
+enemy = ExtResource("9_lo5ox")
+enemy_num = 15
+enemy_spawn_delay = 4
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_dqu5g"]
+script = ExtResource("3_bkhv4")
+time_start = 40
 time_end = 90
 enemy = ExtResource("8_w47uh")
 enemy_num = 1
-enemy_spawn_delay = 5
+enemy_spawn_delay = 2
 metadata/_custom_type_script = "uid://byn8exu7vmyd"
 
-[sub_resource type="Resource" id="Resource_0wqet"]
+[sub_resource type="Resource" id="Resource_o6lw0"]
 script = ExtResource("3_bkhv4")
-time_end = 90
-enemy = ExtResource("9_lo5ox")
+time_start = 90
+time_end = 120
+enemy = ExtResource("8_w47uh")
+enemy_num = 1
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_x0pyu"]
+script = ExtResource("3_bkhv4")
+time_start = 120
+time_end = 180
+enemy = ExtResource("8_w47uh")
 enemy_num = 5
+enemy_spawn_delay = 2
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_dg1ng"]
+script = ExtResource("3_bkhv4")
+time_start = 180
+time_end = 240
+enemy = ExtResource("8_w47uh")
+enemy_num = 7
+enemy_spawn_delay = 2
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_yfuda"]
+script = ExtResource("3_bkhv4")
+time_start = 240
+time_end = 300
+enemy = ExtResource("8_w47uh")
+enemy_num = 4
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_i8dl0"]
+script = ExtResource("3_bkhv4")
+time_start = 20
+time_end = 60
+enemy = ExtResource("6_eidgh")
+enemy_num = 1
+enemy_spawn_delay = 9
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_jf64p"]
+script = ExtResource("3_bkhv4")
+time_start = 60
+time_end = 120
+enemy = ExtResource("6_eidgh")
+enemy_num = 2
+enemy_spawn_delay = 4
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_rw02v"]
+script = ExtResource("3_bkhv4")
+time_start = 120
+time_end = 180
+enemy = ExtResource("6_eidgh")
+enemy_num = 3
+enemy_spawn_delay = 2
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_3sd22"]
+script = ExtResource("3_bkhv4")
+time_start = 180
+time_end = 230
+enemy = ExtResource("6_eidgh")
+enemy_num = 5
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://byn8exu7vmyd"
+
+[sub_resource type="Resource" id="Resource_s5a7k"]
+script = ExtResource("3_bkhv4")
+time_start = 230
+time_end = 300
+enemy = ExtResource("6_eidgh")
+enemy_num = 10
 metadata/_custom_type_script = "uid://byn8exu7vmyd"
 
 [node name="World" type="Node2D" unique_id=561806752]
@@ -73,7 +206,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 4000, 4000)
 
 [node name="EnemySpawner" parent="." unique_id=147258561 instance=ExtResource("3_j8job")]
-spawns = Array[ExtResource("3_bkhv4")]([SubResource("Resource_eidgh"), SubResource("Resource_oe8m4"), SubResource("Resource_w47uh"), SubResource("Resource_lo5ox"), SubResource("Resource_h2aik"), SubResource("Resource_0wqet")])
+spawns = Array[ExtResource("3_bkhv4")]([SubResource("Resource_lo5ox"), SubResource("Resource_h2aik"), SubResource("Resource_0wqet"), SubResource("Resource_awrha"), SubResource("Resource_f23eu"), SubResource("Resource_oeat8"), SubResource("Resource_5xkvv"), SubResource("Resource_kcyjf"), SubResource("Resource_xw5lg"), SubResource("Resource_0lysu"), SubResource("Resource_26uyv"), SubResource("Resource_dqu5g"), SubResource("Resource_o6lw0"), SubResource("Resource_x0pyu"), SubResource("Resource_dg1ng"), SubResource("Resource_yfuda"), SubResource("Resource_i8dl0"), SubResource("Resource_jf64p"), SubResource("Resource_rw02v"), SubResource("Resource_3sd22"), SubResource("Resource_s5a7k")])
 
 [node name="Loot" type="Node2D" parent="." unique_id=691854143 groups=["loot"]]
 

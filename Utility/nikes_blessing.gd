@@ -61,10 +61,10 @@ func _ready():
 	
 	
 	
-	charge_blue = 100.0
-	charge_green = 100.0
-	charge_purple = 100.0
-	charge_red = 100.0
+	#charge_blue = 100.0
+	#charge_green = 100.0
+	#charge_purple = 100.0
+	#charge_red = 100.0
 
 
 func _physics_process(delta):
