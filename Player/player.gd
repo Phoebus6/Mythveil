@@ -129,7 +129,7 @@ func _on_hurt_box_hurt(damage, _angle, _knockback):
 	health_changed.emit(hp, max_hp)
 	player_hit.emit(final_damage)
 	if hp <= 0:
-		get_tree().quit()
+		player_death()
 
 func _on_grab_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("loot"):
@@ -194,3 +194,6 @@ func apply_global_stat(stat: int, value: float):
 			global_crit_chance += value
 		
 	stats_updated.emit()
+
+func player_death():
+	get_tree().call_deferred("change_scene_to_file", "res://Title/main_menu.tscn")

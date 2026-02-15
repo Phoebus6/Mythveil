@@ -60,7 +60,7 @@ collision_layer = 5
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_ek6ov")
-movement_speed = 60.0
+movement_speed = 50.0
 hp = 5.0
 base_damage = 0.8
 

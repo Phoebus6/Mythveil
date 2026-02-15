@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://07dw0sfe5djo"]
+
+[ext_resource type="Script" uid="uid://dew2w5c20bxq8" path="res://main_menu.gd" id="1_tu7tk"]
+
+[node name="Main Menu" type="Control" unique_id=1935414976]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tu7tk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=631516921]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.59114075, 0.078479476, 0.84538734, 1)
+
+[node name="Label" type="Label" parent="." unique_id=714722807]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 40
+text = "Mythveil"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="play" type="Button" parent="." unique_id=1061577949]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 244.0
+offset_right = 367.0
+offset_bottom = 280.0
+text = "Play"
+
+[node name="quit" type="Button" parent="." unique_id=1632168417]
+layout_mode = 0
+offset_left = 273.0
+offset_top = 303.0
+offset_right = 367.0
+offset_bottom = 339.0
+text = "Quit"
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

@@ -61,7 +61,7 @@ script = ExtResource("1_oytck")
 movement_speed = 15.0
 hp = 200.0
 knockback_recovery = 20.0
-experience = 10
+experience = 5
 base_damage = 10.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220707413]

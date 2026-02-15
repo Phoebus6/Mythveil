@@ -51,15 +51,15 @@ func on_level_up_ui_closed():
 func calculate_experience_cap() -> int:
 	exp_cap = experience_level
 	if experience_level < 20:
-		exp_cap = ( experience_level * 5 ) / 2
+		exp_cap = ( experience_level * 7 ) / 2.0
 	elif experience_level < 40:
-		exp_cap = ( 95 + (experience_level - 19) * 10 ) / 2
+		exp_cap = ( 95 + (experience_level - 19) * 15 ) / 2.0
 	else:
-		exp_cap = ( 255 + (experience_level - 39) * 18 ) / 2
+		exp_cap = ( 255 + (experience_level - 39) * 25 ) / 2.0
 	return exp_cap
 
 func get_current_level() -> int:
 	return experience_level
 
-func get_current_experience() -> int:
+func get_current_experience() -> float:
 	return experience

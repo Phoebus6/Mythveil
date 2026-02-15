@@ -61,7 +61,7 @@ motion_mode = 1
 script = ExtResource("1_xejtf")
 hp = 50.0
 knockback_recovery = 5.0
-experience = 4
+experience = 2
 base_damage = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220707413]
