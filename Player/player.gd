@@ -19,7 +19,7 @@ var damage_absorbed = 0.0
 var is_wrath_active = false
 
 
-@export var starting_weapon: PackedScene = preload("res://Player/Attack/aegis_weapon.tscn")
+@export var starting_weapon: PackedScene
 
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -45,6 +45,20 @@ signal stats_updated
 func _ready():
 	UpgradeManager.player_ref = self
 	
+	if Global.selected_god_scene:
+		# Instantiate the God Data Node
+		var god_instance = Global.selected_god_scene.instantiate()
+		
+		# Add it as a child so it processes and stays with us
+		add_child(god_instance)
+		
+		# Initialize the God (Pass self so it can change our stats/weapons)
+		if god_instance.has_method("init"):
+			god_instance.init(self)
+		
+		print("Loaded God: ", god_instance.name)
+		
+		
 	if starting_weapon:
 		add_weapon(starting_weapon)
 	

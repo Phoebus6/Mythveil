@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://wqpnol1jo61q"]
+
+[ext_resource type="Script" uid="uid://b016h3aygk0bb" path="res://ares_data.gd" id="1_u5eqp"]
+
+[node name="Ares Data" type="Node" unique_id=251166021]
+script = ExtResource("1_u5eqp")
+
+[node name="DecayDelayTimer" type="Timer" parent="." unique_id=1456903278]
+wait_time = 3.0
+one_shot = true
+
+[node name="DecayTickTimer" type="Timer" parent="." unique_id=474011703]
+wait_time = 0.5

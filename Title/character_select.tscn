@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://3ue115j214vv"]
+
+[ext_resource type="Script" uid="uid://c840vetosamry" path="res://character_select.gd" id="1_qavbv"]
+
+[node name="Character Select" type="Control" unique_id=686418041]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qavbv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1986751807]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.06666667, 0.25490198, 0.7529412, 1)
+
+[node name="ares" type="Button" parent="." unique_id=1547518004]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 18.0
+offset_right = 115.0
+offset_bottom = 54.0
+text = "Ares"
+
+[node name="zeus" type="Button" parent="." unique_id=798041749]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 74.0
+offset_right = 114.0
+offset_bottom = 110.0
+text = "Zeus"
+
+[node name="hera" type="Button" parent="." unique_id=179270007]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 130.0
+offset_right = 114.0
+offset_bottom = 166.0
+text = "Hera"
+
+[node name="demeter" type="Button" parent="." unique_id=1414627977]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 184.0
+offset_right = 113.0
+offset_bottom = 220.0
+text = "Demeter"
+
+[node name="artemis" type="Button" parent="." unique_id=1215084697]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 239.0
+offset_right = 112.0
+offset_bottom = 275.0
+text = "Artemis"
+
+[node name="hades" type="Button" parent="." unique_id=1729865839]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 294.0
+offset_right = 112.0
+offset_bottom = 330.0
+text = "Hades"
+
+[node name="athena" type="Button" parent="." unique_id=1639501811]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 18.0
+offset_right = 243.0
+offset_bottom = 54.0
+text = "Athena"
+
+[node name="helios" type="Button" parent="." unique_id=798439233]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 75.0
+offset_right = 244.0
+offset_bottom = 111.0
+text = "Helios"
+
+[connection signal="pressed" from="ares" to="." method="_on_ares_pressed"]
+[connection signal="pressed" from="zeus" to="." method="_on_zeus_pressed"]
+[connection signal="pressed" from="hera" to="." method="_on_hera_pressed"]
+[connection signal="pressed" from="demeter" to="." method="_on_demeter_pressed"]
+[connection signal="pressed" from="artemis" to="." method="_on_artemis_pressed"]
+[connection signal="pressed" from="hades" to="." method="_on_hades_pressed"]
+[connection signal="pressed" from="athena" to="." method="_on_athena_pressed"]
+[connection signal="pressed" from="helios" to="." method="_on_helios_pressed"]

@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 UpgradeManager="*res://upgrade_manager.gd"
 PassiveItems="*res://passive_items.gd"
 GameEvents="*res://game_events.gd"
+Global="*uid://dimtfkeqfxcv7"
 
 [display]
 
