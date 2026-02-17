@@ -13,6 +13,8 @@ var level_up_hidden_position = Vector2(220, -300)  # Off-screen position
 var level_up_shown_position = Vector2(220, 50)     # On-screen position
 var time_elapsed = 0.0
 
+var bonus_levels_queued = 0
+
 func _ready():
 	experience_manager = get_tree().get_first_node_in_group("experience_manager")
 	if experience_manager:
@@ -68,7 +70,21 @@ func _on_level_up(new_level: int):
 	get_tree().paused = true
 
 func upgrade_character(upgrade_data):
-	# Animate out (Same as before)
+	# 1. ALWAYS Apply the upgrade the player just clicked
+	UpgradeManager.apply_upgrade(upgrade_data)
+	
+	# 2. CHECK FOR BONUS (Zeus Logic)
+	if bonus_levels_queued > 0:
+		bonus_levels_queued -= 1
+		print("Granting Bonus Level Up! Remaining: ", bonus_levels_queued)
+		
+		# Refresh the UI for the new choice
+		show_bonus_options()
+		
+		# CRITICAL: Return here so we don't close the menu
+		return
+	
+	# 3. IF NO BONUS, Close the Menu (Original Logic)
 	var tween = level_up.create_tween()
 	tween.tween_property(level_up, "position", level_up_hidden_position, 0.2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	await tween.finished
@@ -76,14 +92,29 @@ func upgrade_character(upgrade_data):
 	level_up.visible = false
 	get_tree().paused = false
 	
-	# --- CHANGED SECTION ---
-	# Apply the upgrade logic via Manager
-	UpgradeManager.apply_upgrade(upgrade_data)
-	# -----------------------
-	
-	# Resume EXP flow
 	if experience_manager:
 		experience_manager.on_level_up_ui_closed()
+
+# New Helper Function to redraw cards without closing menu
+func show_bonus_options():
+	sound_level_up.play()
+	
+	# Clear old options
+	for child in upgrade_options.get_children():
+		child.queue_free()
+	
+	# Timer so it doesnt fucking double click aaa I lost so many time with this
+	await get_tree().create_timer(0.3).timeout
+	
+	# Generate new options
+	var options_data = UpgradeManager.get_level_up_options(3)
+	
+	for card_data in options_data:
+		var option_choice = item_options.instantiate()
+		upgrade_options.add_child(option_choice)
+		
+		option_choice.set_upgrade_data(card_data)
+		option_choice.selected_upgrade.connect(upgrade_character)
 
 func update_timer_display():
 	var minutes = int(time_elapsed / 60)
@@ -100,3 +131,6 @@ func _on_player_health_changed(current, max_hp):
 	if health_bar:
 		health_bar.max_value = max_hp
 		health_bar.value = current
+
+func queue_bonus_level():
+	bonus_levels_queued += 1

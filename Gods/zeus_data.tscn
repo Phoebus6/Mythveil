@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ddfhfp2m65eim"]
+
+[ext_resource type="Script" uid="uid://bbb17tskcae41" path="res://zeus_data.gd" id="1_4cnsp"]
+
+[node name="Zeus Data" type="Node" unique_id=1821438483]
+script = ExtResource("1_4cnsp")
