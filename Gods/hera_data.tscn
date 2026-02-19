@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c77yktk5hbg7j"]
+
+[ext_resource type="Script" uid="uid://c05ehxyqg1f5d" path="res://hera_data.gd" id="1_0wno7"]
+
+[node name="Hera Data" type="Node" unique_id=574022389]
+script = ExtResource("1_0wno7")

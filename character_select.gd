@@ -2,8 +2,8 @@ extends Control
 
 var god_ares = preload("res://Gods/ares_data.tscn")
 var god_zeus = preload("res://Gods/zeus_data.tscn")
-"""var god_hera = preload("res://Gods/hera_data.tscn")
-var god_demeter = preload("res://Gods/demeter_data.tscn")
+var god_hera = preload("res://Gods/hera_data.tscn")
+"""var god_demeter = preload("res://Gods/demeter_data.tscn")
 var god_artemis = preload("res://Gods/artemis_data.tscn")
 var god_hades = preload("res://Gods/hades_data.tscn")
 var god_athena = preload("res://Gods/athena_data.tscn")
@@ -20,11 +20,11 @@ func _on_zeus_pressed() -> void:
 	start_game(god_zeus)
 
 
-"""func _on_hera_pressed() -> void:
+func _on_hera_pressed() -> void:
 	start_game(god_hera)
 
 
-func _on_demeter_pressed() -> void:
+"""func _on_demeter_pressed() -> void:
 	start_game(god_demeter)
 
 

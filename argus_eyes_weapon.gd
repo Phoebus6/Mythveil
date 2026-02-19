@@ -59,6 +59,7 @@ func spawn_eye_logic():
 	else:
 		# --- NEW SPAWN LOGIC ---
 		create_new_eye(spawn_pos, current_stats)
+		GameEvents.summon_created.emit()
 
 # Helper function updated to take stats dictionary
 func create_new_eye(pos, stats):
@@ -83,6 +84,7 @@ func create_new_eye(pos, stats):
 func _on_eye_died(eye_instance):
 	if active_eyes.has(eye_instance):
 		active_eyes.erase(eye_instance)
+		GameEvents.summon_died.emit()
 
 func get_upgrade_info() -> Dictionary:
 	return {

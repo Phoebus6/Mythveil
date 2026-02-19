@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var movement_speed := 50.0
 @export var hp := 80.0
 var max_hp = hp
-var damage_modifier: float = 0.0          
+var damage_modifier: float = 0.0
 var cooldown_reduction_modifier: float = 0.0
 var area_modifier: float = 0.0
 var movement_speed_modifier: float = 0.0 

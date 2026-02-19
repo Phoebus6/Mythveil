@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://yrardej0gd31"]
+[gd_scene format=3 uid="uid://yrardej0gd31"]
 
 [ext_resource type="Texture2D" uid="uid://co5efbr8ggugy" path="res://Textures/Items/Gems/Gem_green.png" id="1_2psq6"]
 [ext_resource type="Script" uid="uid://ygf1axkt70gn" path="res://Objects/experience_gem.gd" id="1_bvpv0"]
@@ -7,20 +7,20 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kn3jl"]
 size = Vector2(10, 12)
 
-[node name="ExperienceGem" type="Area2D" groups=["loot"]]
+[node name="ExperienceGem" type="Area2D" unique_id=304555416 groups=["loot"]]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_bvpv0")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=473206257]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_2psq6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1585363668]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_kn3jl")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=208249865]
 stream = ExtResource("3_kn3jl")
 volume_db = -10.0
 
