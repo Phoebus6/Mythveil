@@ -54,9 +54,10 @@ func shoot():
 
 func spawn_arrow(target_node):
 	var arrow = arrow_scene.instantiate()
+	arrow.player_ref = player 
 	
 	# --- APPLY GLOBAL STATS HERE ---
-	arrow.damage = damage * (1.0 + player.damage_modifier)
+	arrow.base_damage = damage * (1.0 + player.damage_modifier)
 	arrow.slow_duration = slow_duration * (1.0 + player.duration_modifier) # Optional: Buff Root duration?
 	arrow.slow_amount = slow_amount # Root is always 1.0
 	

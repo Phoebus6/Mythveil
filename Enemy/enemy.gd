@@ -123,7 +123,12 @@ func death():
 func _on_hurt_box_hurt(damage, angle, knockback_amount):
 	knockback = angle * knockback_amount
 
-func take_damage(amount: float):
+func take_damage(amount: float, crit_chance: float = 0.0, crit_damage: float = 0.0):
+	var is_crit = false
+	if randf() < crit_chance:
+		is_crit = true
+		amount *= (1.5 + crit_damage)
+	
 	hp -= amount
 	
 	if player.is_wrath_active:
@@ -132,7 +137,7 @@ func take_damage(amount: float):
 	# Optional: Show damage number
 	var popup = damage_num_scene.instantiate()
 	popup.position = global_position
-	popup.set_values(amount, false)
+	popup.set_values(amount, is_crit) 
 	get_tree().current_scene.call_deferred("add_child", popup)
 	
 	if hp <= 0:

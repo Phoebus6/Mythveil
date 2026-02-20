@@ -10,8 +10,8 @@ extends Node2D
 @export var local_crit_damage := 0.3
 
 # --- RANGES ---
-@export var max_range := 180.0  # Range to find the FIRST target
-@export var bounce_range := 80.0 # Range for the chain to jump
+@export var max_range := 200.0  # Range to find the FIRST target
+@export var bounce_range := 100.0 # Range for the chain to jump
 # --------------
 
 @onready var timer = $AttackTimer
@@ -47,15 +47,23 @@ func shoot_burst():
 func spawn_first_bolt(target_node):
 	var bolt = bolt_scene.instantiate()
 	
+	bolt.player_ref = player # Essential for Artemis check!
 	bolt.global_position = player.global_position
 	bolt.target_node = target_node
 	
-	bolt.damage = damage * (1.0 + player.damage_modifier)
-	bolt.crit_chance = local_crit_chance + player.global_crit_chance
-	bolt.crit_damage = local_crit_damage + player.global_crit_damage
-	bolt.bounces_left = bounce_count
-	bolt.bounce_range = bounce_range
+	# --- PASS STATS ---
+	# Calculate FINAL values here (Base + Global)
 	
+	# Damage
+	bolt.damage = damage * (1.0 + player.damage_modifier)
+	
+	# Crit (Local from Upgrades + Global from Player)
+	bolt.crit_chance = local_crit_chance + player.global_crit_chance
+	bolt.crit_damage = local_crit_damage + player.global_crit_damage 
+	# ------------------
+	
+	bolt.bounces_left = int(bounce_count)
+	bolt.bounce_range = bounce_range
 	bolt.hit_history = [target_node.get_instance_id()]
 	
 	get_tree().current_scene.call_deferred("add_child", bolt)

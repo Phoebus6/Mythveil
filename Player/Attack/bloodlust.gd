@@ -28,15 +28,6 @@ func _ready():
 	collision.disabled = false
 	visible = false
 	
-	# --- CRIT ROLL ON SPAWN ---
-	# Bloodlust spear hits ONCE → decide crit now
-	if randf() < crit_chance:
-		damage *= (2.0 + crit_damage)
-		# Optional feedback
-		modulate = Color(2, 1.6, 1.6)
-		scale *= 1.15
-	# -------------------------
-
 	update_stats()
 	
 	lifetime_timer.wait_time = lifetime

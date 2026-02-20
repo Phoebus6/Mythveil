@@ -2,7 +2,7 @@ extends Node
 
 # --- CONFIG ---
 @export var god_name = "Hera"
-@export var base_hp := 50.0
+@export var base_hp := 60.0
 @export var base_speed := 60.0
 @export var starting_weapon = preload("res://Player/Attack/argus_eyes_weapon.tscn")
 

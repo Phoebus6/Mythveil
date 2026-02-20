@@ -27,14 +27,6 @@ func _ready():
 	collision.disabled = true
 	sprite.visible = false
 	
-	# --- CRIT ROLL (ONCE PER SWING) ---
-	if randf() < crit_chance:
-		damage *= (2.0 + crit_damage)
-		# Optional juice
-		modulate = Color(2.2, 1.7, 1.7)
-		scale *= 1.2
-	# ---------------------------------
-
 	update_stats()
 	
 	# Windup

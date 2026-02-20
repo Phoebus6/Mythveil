@@ -3,12 +3,14 @@ extends Node2D
 # Stats passed from Weapon
 var damage = 5
 var bounces_left = 0
-var bounce_range = 80.0
+var bounce_range = 100.0
 var crit_chance = 0.0
 var crit_damage = 0.0
 var hit_history = [] # Stores Instance IDs of enemies hit in this chain
 
+
 # Setup variables
+var player_ref = null
 var target_node: Node2D = null
 var start_pos = Vector2.ZERO
 
@@ -63,22 +65,10 @@ func create_lightning_geometry(start: Vector2, end: Vector2):
 	line.add_point(end)
 
 func apply_damage(enemy):
-	# Calculate Crit Here!
-	var final_damage = damage
-	var is_crit = false
-	
-	if randf() < crit_chance:
-		# If crit_damage is 0.0 (bonus), we assume base is 2x. 
-		# Or if crit_damage is total multiplier (e.g. 2.0), just multiply.
-		# Assuming 'crit_damage' variable holds the BONUS (e.g. +0.5).
-		# Base Crit is usually 2.0. So Total = 2.0 + Bonus.
-		var total_mult = 2.0 + crit_damage
-		final_damage *= total_mult
-		is_crit = true
-		# Optional: Spawn "CRIT!" text here later
+	var payload = get_damage_payload(enemy.global_position) 
 	
 	if enemy.has_method("take_damage"):
-		enemy.take_damage(final_damage)
+		enemy.take_damage(payload.amount, payload.crit_chance, payload.crit_damage)
 
 func chain_to_next():
 	if not is_instance_valid(target_node): return
@@ -86,7 +76,6 @@ func chain_to_next():
 	var next_target = get_nearest_enemy_except_history(target_node.global_position)
 	
 	if next_target:
-		# Load self to create the next link
 		var next_link = load("res://Player/Attack/thunderbolt.tscn").instantiate()
 		
 		# Setup next link
@@ -119,3 +108,16 @@ func get_nearest_enemy_except_history(search_pos):
 			nearest = enemy
 			
 	return nearest
+
+func get_damage_payload(target_pos: Vector2) -> Dictionary:
+	var current_dmg = damage 
+	var current_crit_chance = crit_chance
+	
+	# --- ARTEMIS PASSIVE ---
+	if is_instance_valid(player_ref) and player_ref.is_in_group("artemis_hunter"):
+		var distance = player_ref.global_position.distance_to(target_pos)
+		# 4% per 100 units = 0.0004 per unit
+		var bonus_crit = distance * 0.001
+		current_crit_chance += bonus_crit
+		
+	return {"amount": current_dmg, "crit_chance": current_crit_chance, "crit_damage": crit_damage}

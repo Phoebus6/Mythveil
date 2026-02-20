@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c65f8aigncfvw"]
+
+[ext_resource type="Script" uid="uid://dr8qm6eo4wi86" path="res://Gods/artemis_data.gd" id="1_n4m0i"]
+
+[node name="Artemis Data" type="Node" unique_id=2008168088]
+script = ExtResource("1_n4m0i")

@@ -9,11 +9,11 @@ signal hurt(damage, angle, knockback)
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("attack"):
-		if not area.get("damage") == null:
+		# We check if it has damage OR get_damage_payload method
+		if area.get("damage") != null or area.has_method("get_damage_payload"):
 			var enemy = get_parent()
 			var enemy_id = enemy.get_instance_id()
 			
-			# ... (Your existing hit checks and HurtBoxType logic) ...
 			if area.has_method("can_hit_enemy"):
 				if not area.can_hit_enemy(enemy_id):
 					return
@@ -28,8 +28,28 @@ func _on_area_entered(area: Area2D) -> void:
 					if area.has_method("tempdisable"):
 						area.tempdisable()
 			
-			# ... (Your existing damage/knockback logic) ...
-			var damage = area.damage
+			# --- DAMAGE CALCULATION ---
+			var damage = 0.0
+			var crit_chance = 0.0
+			var crit_damage = 0.0
+			
+			# 1. Try Dynamic Calculation (New System)
+			if area.has_method("get_damage_payload"):
+				# Pass current global position so projectile knows distance
+				var payload = area.get_damage_payload(global_position)
+				damage = payload["amount"]
+				crit_chance = payload.get("crit_chance", 0.0)
+				crit_damage = payload.get("crit_damage", 0.0)
+				
+			# 2. Fallback to Static Variable (Old System)
+			elif area.get("damage") != null:
+				damage = area.damage
+				if area.get("crit_chance") != null:
+					crit_chance = area.crit_chance
+				if area.get("crit_damage") != null:
+					crit_damage = area.crit_damage
+			# --------------------------
+			
 			var angle = Vector2.ZERO
 			var knockback = 1
 			
@@ -41,22 +61,19 @@ func _on_area_entered(area: Area2D) -> void:
 			if not area.get("knockback_amount") == null:
 				knockback = area.knockback_amount
 			
-			# --- NEW: SLOW LOGIC ---
-			# Check if the weapon has a 'slow_amount' variable
 			if area.get("slow_amount") != null:
-				# Default to 1 second duration if the weapon doesn't specify
 				var slow_duration = 1.0 
 				if area.get("slow_duration") != null:
 					slow_duration = area.slow_duration
-				
-				# Call the function we just wrote on the Enemy
 				if enemy.has_method("apply_slow"):
 					enemy.apply_slow(area.slow_amount, slow_duration)
-			# -----------------------
+			
+			# Emit signal (Visuals/Knockback)
 			emit_signal("hurt", damage, angle, knockback)
 			
+			# Apply Real Damage (HP / Death)
 			if enemy.has_method("take_damage"):
-				enemy.take_damage(damage)
+				enemy.take_damage(damage, crit_chance, crit_damage) 
 			
 			if area.has_method("enemy_hit"):
 				area.enemy_hit(1, enemy_id)

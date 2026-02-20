@@ -69,12 +69,12 @@ func _on_phase_timeout():
 		become_solid()
 
 # Override the base take_damage function
-func take_damage(amount: float):
+func take_damage(amount: float, crit_chance: float = 0.0, crit_damage: float = 0.0):
 	if current_state == State.GHOST:
 		return # IGNORE DAMAGE
 		
 	# Otherwise, pass it to the normal logic
-	super.take_damage(amount)
+	super.take_damage(amount, crit_chance, crit_damage)
 
 # Override the apply_slow/weaken functions if you want ghosts to be immune to CC too!
 func apply_slow(amount, duration):
