@@ -114,7 +114,7 @@ func get_damage_payload(target_pos: Vector2) -> Dictionary:
 	var current_crit_chance = crit_chance
 	
 	# --- ARTEMIS PASSIVE ---
-	if is_instance_valid(player_ref) and player_ref.is_in_group("artemis_hunter"):
+	if is_instance_valid(player_ref) and player_ref.is_in_group("god_artemis"):
 		var distance = player_ref.global_position.distance_to(target_pos)
 		# 4% per 100 units = 0.0004 per unit
 		var bonus_crit = distance * 0.001

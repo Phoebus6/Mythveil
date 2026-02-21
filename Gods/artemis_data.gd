@@ -13,7 +13,7 @@ func init(player):
 	player.movement_speed = base_speed
 	player.add_weapon(starting_weapon)
 	
-	player.add_to_group("artemis_hunter")
+	player.add_to_group("god_artemis")
 	
 	player.global_crit_chance += 0.05
 	

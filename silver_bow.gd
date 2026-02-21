@@ -58,7 +58,7 @@ func enemy_hit(_charge := 1, enemy_id = null):
 func get_damage_payload(target_pos: Vector2) -> Dictionary:
 	var current_dmg = base_damage
 	var current_crit_chance = crit_chance
-	if is_instance_valid(player_ref) and player_ref.is_in_group("artemis_hunter"):
+	if is_instance_valid(player_ref) and player_ref.is_in_group("god_artemis"):
 		var distance = player_ref.global_position.distance_to(target_pos)
 		var bonus_crit = distance * 0.001
 		current_crit_chance += bonus_crit
