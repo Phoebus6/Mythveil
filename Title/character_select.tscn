@@ -43,42 +43,42 @@ text = "Hera"
 
 [node name="demeter" type="Button" parent="." unique_id=1414627977]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 184.0
-offset_right = 113.0
-offset_bottom = 220.0
+offset_left = 519.0
+offset_top = 298.0
+offset_right = 613.0
+offset_bottom = 334.0
 text = "Demeter"
 
 [node name="artemis" type="Button" parent="." unique_id=1215084697]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 239.0
-offset_right = 112.0
-offset_bottom = 275.0
+offset_left = 20.0
+offset_top = 185.0
+offset_right = 114.0
+offset_bottom = 221.0
 text = "Artemis"
 
 [node name="hades" type="Button" parent="." unique_id=1729865839]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 294.0
-offset_right = 112.0
-offset_bottom = 330.0
+offset_left = 520.0
+offset_top = 269.0
+offset_right = 614.0
+offset_bottom = 305.0
 text = "Hades"
 
 [node name="athena" type="Button" parent="." unique_id=1639501811]
 layout_mode = 0
-offset_left = 149.0
-offset_top = 18.0
-offset_right = 243.0
-offset_bottom = 54.0
+offset_left = 434.0
+offset_top = 300.0
+offset_right = 528.0
+offset_bottom = 336.0
 text = "Athena"
 
 [node name="helios" type="Button" parent="." unique_id=798439233]
 layout_mode = 0
-offset_left = 150.0
-offset_top = 75.0
-offset_right = 244.0
-offset_bottom = 111.0
+offset_left = 435.0
+offset_top = 269.0
+offset_right = 529.0
+offset_bottom = 305.0
 text = "Helios"
 
 [connection signal="pressed" from="ares" to="." method="_on_ares_pressed"]

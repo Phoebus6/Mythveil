@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dwqv7e1uiyqh7"]
+
+[ext_resource type="PackedScene" uid="uid://cu21ep4843lef" path="res://Structures/structure_base.tscn" id="1_xye4o"]
+[ext_resource type="Script" uid="uid://c2qlluxpqyrx1" path="res://shrine_of_blood.gd" id="2_deioq"]
+[ext_resource type="Texture2D" uid="uid://btda6aal3wat2" path="res://Textures/Structures/Agis.png" id="3_x8ttq"]
+
+[node name="Shrine of Blood" unique_id=1878082513 instance=ExtResource("1_xye4o")]
+script = ExtResource("2_deioq")
+
+[node name="Sprite2D" parent="." index="0" unique_id=727906172]
+position = Vector2(-1, -92)
+texture = ExtResource("3_x8ttq")
+hframes = 15
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=281736710]
+position = Vector2(0.5, 4)
+
+[node name="CollisionShape2D" parent="InteractionArea" parent_id_path=PackedInt32Array(1006842030) index="0" unique_id=1237549730]
+position = Vector2(0, 6)

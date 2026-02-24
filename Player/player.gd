@@ -99,7 +99,7 @@ func movement():
 			sprite.frame = (sprite.frame + 1) % sprite.hframes
 			walkTimer.start()
 	
-	velocity = mov.normalized() * (movement_speed + movement_speed_modifier)
+	velocity = mov.normalized() * movement_speed * (1 + movement_speed_modifier)
 	move_and_slide()
 
 func add_weapon(weapon_scene: PackedScene):

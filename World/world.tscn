@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://dpwt1nxapdp22" path="res://Enemy/enemy_fast.tscn" id="7_oe8m4"]
 [ext_resource type="PackedScene" uid="uid://bd38vx8j27iwh" path="res://Enemy/enemy_charging.tscn" id="8_w47uh"]
 [ext_resource type="PackedScene" uid="uid://binb632fy1l12" path="res://Enemy/enemy_ghost.tscn" id="9_lo5ox"]
+[ext_resource type="PackedScene" uid="uid://dwqv7e1uiyqh7" path="res://Structures/shrine_of_blood.tscn" id="12_h2aik"]
+[ext_resource type="PackedScene" uid="uid://d0fp8sj4qrog7" path="res://Structures/statue.tscn" id="13_0wqet"]
 
 [sub_resource type="Resource" id="Resource_lo5ox"]
 script = ExtResource("3_bkhv4")
@@ -214,3 +216,9 @@ spawns = Array[ExtResource("3_bkhv4")]([SubResource("Resource_lo5ox"), SubResour
 position = Vector2(77, -38)
 
 [node name="Player" parent="." unique_id=395171603 instance=ExtResource("2_8a836")]
+
+[node name="Shrine of Blood" parent="." unique_id=1878082513 instance=ExtResource("12_h2aik")]
+position = Vector2(-145, -1)
+
+[node name="Statue" parent="." unique_id=736355471 instance=ExtResource("13_0wqet")]
+position = Vector2(59, -108)

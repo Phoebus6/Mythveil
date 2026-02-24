@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d0fp8sj4qrog7"]
+
+[ext_resource type="PackedScene" uid="uid://cu21ep4843lef" path="res://Structures/structure_base.tscn" id="1_jgitg"]
+[ext_resource type="Script" uid="uid://b8c5de65y4ugi" path="res://statue.gd" id="2_ts3o8"]
+[ext_resource type="Texture2D" uid="uid://duj8d5x1vfuif" path="res://Textures/Structures/Statue.png" id="3_mnsu4"]
+
+[node name="Statue" unique_id=1878082513 instance=ExtResource("1_jgitg")]
+script = ExtResource("2_ts3o8")
+
+[node name="Sprite2D" parent="." index="0" unique_id=727906172]
+position = Vector2(-1, -26)
+texture = ExtResource("3_mnsu4")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=281736710]
+scale = Vector2(0.800002, 0.800002)
