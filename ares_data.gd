@@ -38,7 +38,7 @@ func init(_player):
 	
 	print("Ares Initialized")
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not is_instance_valid(player): return
 	
 	# Check Movement

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ni15ld0itmvf" path="res://Textures/GUI/health.png" id="9_apopc"]
 [ext_resource type="PackedScene" uid="uid://bowysj8j5cd4v" path="res://Utility/nike's_blessing_selection.tscn" id="10_5htga"]
 [ext_resource type="PackedScene" uid="uid://cvm1d5vxqdrh6" path="res://nikes_blessing.tscn" id="11_apopc"]
+[ext_resource type="Texture2D" uid="uid://bcbpeqwtvn1sd" path="res://Textures/Items/Passives/hades_gem.png" id="11_p5o4e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
 radius = 5.0
@@ -183,6 +184,19 @@ tint_under = Color(0.0214346, 0.0214346, 0.0214346, 1)
 tint_progress = Color(0.796078, 0, 0.25098, 1)
 
 [node name="Nike\'s Blessing Selection" parent="GUILayer" unique_id=49163406 instance=ExtResource("10_5htga")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUILayer" unique_id=1691611936]
+offset_left = 559.0
+offset_top = 24.0
+offset_right = 614.0
+offset_bottom = 64.0
+
+[node name="TextureRect" type="TextureRect" parent="GUILayer/HBoxContainer" unique_id=395785620]
+layout_mode = 2
+texture = ExtResource("11_p5o4e")
+
+[node name="GoldLabel" type="Label" parent="GUILayer/HBoxContainer" unique_id=2094230820]
+layout_mode = 2
 
 [node name="ExperienceManager" parent="." unique_id=1981557741 groups=["experience_manager"] instance=ExtResource("6_fhl08")]
 unique_name_in_owner = true

@@ -39,7 +39,7 @@ func update_stats():
 	# NO match level — weapon already injected stats
 	scale = Vector2.ONE * attack_size
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not is_instance_valid(player_ref):
 		queue_free()
 		return

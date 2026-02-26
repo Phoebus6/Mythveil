@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dig7x2sb00i0e"]
+
+[ext_resource type="Script" uid="uid://ddnmyo677iouq" path="res://Objects/gold_coin.gd" id="1_tgjxx"]
+[ext_resource type="Texture2D" uid="uid://bcbpeqwtvn1sd" path="res://Textures/Items/Passives/hades_gem.png" id="2_58t8n"]
+[ext_resource type="AudioStream" uid="uid://du7xkrbkde1t1" path="res://Audio/SoundEffect/collectgem.mp3" id="3_qy703"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kn3jl"]
+size = Vector2(10, 15)
+
+[node name="ExperienceGem" type="Area2D" unique_id=304555416 groups=["gold", "loot"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_tgjxx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=473206257]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_58t8n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1585363668]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_kn3jl")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=208249865]
+stream = ExtResource("3_qy703")
+volume_db = -10.0
+
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

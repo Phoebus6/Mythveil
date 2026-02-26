@@ -45,7 +45,7 @@ func setup_breath(direction: Vector2):
 	
 	rotation = locked_direction.angle()
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not is_instance_valid(player_ref):
 		queue_free()
 		return

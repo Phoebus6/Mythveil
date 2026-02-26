@@ -48,7 +48,7 @@ func setup_spear(enemy, angle_offset: float):
 		locked_angle = direction.angle() + angle_offset
 		is_setup = true
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not is_instance_valid(player_ref):
 		queue_free()
 		return

@@ -25,7 +25,7 @@ func _ready():
 	start_chase()
 
 # OVERRIDE the base physics process
-func _physics_process(delta):
+func _physics_process(_delta):
 	# Calculate Knockback (Keep base logic)
 	knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery)
 	

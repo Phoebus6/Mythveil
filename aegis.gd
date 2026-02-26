@@ -66,7 +66,7 @@ func enemy_hit(_charge := 1, enemy_id = null):
 		if is_instance_valid(enemy):
 			shoot_ray(enemy)
 
-func shoot_ray(target_enemy):
+func shoot_ray(_target_enemy):
 	can_shoot_ray = false
 	ray_cooldown_timer.start()
 	

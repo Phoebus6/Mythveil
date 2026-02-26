@@ -27,7 +27,6 @@ func _physics_process(delta: float) -> void:
 		global_position = global_position.move_toward(target.global_position, speed)
 		speed += 2 * delta
 
-
 func collect():
 	sound.play()
 	collision.call_deferred("set", "disabled", true)

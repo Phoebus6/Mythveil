@@ -48,7 +48,7 @@ func on_level_up_ui_closed():
 	else:
 		print("No more pending level ups")
 
-func calculate_experience_cap() -> int:
+func calculate_experience_cap() -> float:
 	exp_cap = experience_level
 	if experience_level < 20:
 		exp_cap = ( experience_level * 7 ) / 2.0

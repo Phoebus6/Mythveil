@@ -37,8 +37,10 @@ window/stretch/mode="canvas_items"
 [global_group]
 
 attack=""
-loot=""
 enemies=""
+gold=""
+experience=""
+loot=""
 
 [input]
 

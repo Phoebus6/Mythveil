@@ -27,7 +27,7 @@ func _ready():
 	if not notifier.screen_exited.is_connected(_on_screen_exited):
 		notifier.screen_exited.connect(_on_screen_exited)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not is_instance_valid(player_ref): return
 	
 	# Slow movement towards player

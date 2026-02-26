@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://xrgriuy24ir8"]
+
+[ext_resource type="Script" uid="uid://nfl55qit6287" path="res://Player/player.gd" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://mebvaprnwwao" path="res://Textures/Player/player_sprite.png" id="1_l8h54"]
+[ext_resource type="PackedScene" uid="uid://brkh7newta0u7" path="res://Utility/hurt_box.tscn" id="3_btcbx"]
+[ext_resource type="Texture2D" uid="uid://dpk8f3ivo61l5" path="res://Textures/GUI/exp_background.png" id="4_gwnis"]
+[ext_resource type="Script" uid="uid://dacoqnu4fvh8v" path="res://Player/gui_layer.gd" id="4_vtle1"]
+[ext_resource type="Texture2D" uid="uid://bamhrfxcqg2vk" path="res://Textures/GUI/exp_progress.png" id="5_k53q1"]
+[ext_resource type="PackedScene" uid="uid://bm120sfg0ff83" path="res://Utility/experience_manager.tscn" id="6_fhl08"]
+[ext_resource type="AudioStream" uid="uid://bku30ojonaarw" path="res://Audio/SoundEffect/levelup.ogg" id="7_od3ui"]
+[ext_resource type="Texture2D" uid="uid://dw0rulg48jw2x" path="res://Textures/GUI/healthbar.png" id="8_x3vf3"]
+[ext_resource type="Texture2D" uid="uid://ni15ld0itmvf" path="res://Textures/GUI/health.png" id="9_apopc"]
+[ext_resource type="PackedScene" uid="uid://bowysj8j5cd4v" path="res://Utility/nike's_blessing_selection.tscn" id="10_5htga"]
+[ext_resource type="PackedScene" uid="uid://cvm1d5vxqdrh6" path="res://nikes_blessing.tscn" id="11_apopc"]
+[ext_resource type="Texture2D" uid="uid://bcbpeqwtvn1sd" path="res://Textures/Items/Passives/hades_gem.png" id="11_p5o4e"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ntmi"]
+radius = 5.0
+height = 22.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
+size = Vector2(10, 21)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_btcbx"]
+radius = 417.0012
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gwnis"]
+radius = 31.0161
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k53q1"]
+radius = 8.06226
+
+[node name="Player" type="CharacterBody2D" unique_id=1518179774 groups=["player"]]
+collision_layer = 3
+motion_mode = 1
+script = ExtResource("1_4ntmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1775509138]
+z_index = 1
+position = Vector2(-1, -11)
+texture = ExtResource("1_l8h54")
+hframes = 2
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=703680188]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=5719093]
+position = Vector2(1, -8)
+shape = SubResource("CapsuleShape2D_4ntmi")
+
+[node name="walkTimer" type="Timer" parent="." unique_id=1674904785]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true
+
+[node name="HurtBox" parent="." unique_id=1440359679 instance=ExtResource("3_btcbx")]
+position = Vector2(-1, -11)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_gwnis")
+
+[node name="Attack" type="Node2D" parent="." unique_id=1345045866]
+
+[node name="IceSpearTimer" type="Timer" parent="Attack" unique_id=1311970408]
+unique_name_in_owner = true
+wait_time = 1.5
+
+[node name="IceSpearAttackTimer" type="Timer" parent="Attack/IceSpearTimer" unique_id=24681022]
+unique_name_in_owner = true
+wait_time = 0.075
+
+[node name="TornadoTimer" type="Timer" parent="Attack" unique_id=157586474]
+unique_name_in_owner = true
+wait_time = 3.0
+
+[node name="TornadoAttackTimer" type="Timer" parent="Attack/TornadoTimer" unique_id=1217215186]
+unique_name_in_owner = true
+wait_time = 0.2
+
+[node name="JavelinBase" type="Node2D" parent="Attack" unique_id=1134396955]
+
+[node name="EnemyDetectionArea" type="Area2D" parent="." unique_id=1664558780]
+visible = false
+collision_layer = 4
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape" type="CollisionShape2D" parent="EnemyDetectionArea" unique_id=1652962248]
+shape = SubResource("CircleShape2D_btcbx")
+
+[node name="GrabArea" type="Area2D" parent="." unique_id=1353382164]
+visible = false
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=2064917425]
+shape = SubResource("CircleShape2D_gwnis")
+
+[node name="CollectArea" type="Area2D" parent="." unique_id=31819901]
+visible = false
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectArea" unique_id=1764387426]
+shape = SubResource("CircleShape2D_k53q1")
+
+[node name="GUILayer" type="CanvasLayer" parent="." unique_id=340916403 groups=["gui"]]
+script = ExtResource("4_vtle1")
+
+[node name="GUI" type="Control" parent="GUILayer" unique_id=533448241]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="ExperienceBar" type="TextureProgressBar" parent="GUILayer/GUI" unique_id=2002621023]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_under = ExtResource("4_gwnis")
+texture_progress = ExtResource("5_k53q1")
+
+[node name="LabelLevel" type="Label" parent="GUILayer/GUI/ExperienceBar" unique_id=960778790]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = -2.0
+offset_right = 104.0
+offset_bottom = 21.0
+text = "Level: 1"
+
+[node name="LevelUp" type="Panel" parent="GUILayer/GUI" unique_id=364610287]
+unique_name_in_owner = true
+process_mode = 2
+layout_mode = 0
+offset_left = 800.0
+offset_top = 50.0
+offset_right = 1000.0
+offset_bottom = 300.0
+
+[node name="LabelLevelUp" type="Label" parent="GUILayer/GUI/LevelUp" unique_id=1904924871]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 50.0
+text = "Level Up!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeOptions" type="VBoxContainer" parent="GUILayer/GUI/LevelUp" unique_id=1563927543]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 190.0
+offset_bottom = 100.0
+
+[node name="Sound_LevelUp" type="AudioStreamPlayer" parent="GUILayer/GUI/LevelUp" unique_id=1407306982]
+stream = ExtResource("7_od3ui")
+volume_db = -10.0
+
+[node name="TimerLabel" type="Label" parent="GUILayer" unique_id=1162816103]
+offset_left = 300.0
+offset_top = 17.0
+offset_right = 341.0
+offset_bottom = 40.0
+text = "00:00"
+vertical_alignment = 1
+
+[node name="HealthBar" type="TextureProgressBar" parent="GUILayer" unique_id=440369769]
+unique_name_in_owner = true
+z_index = 2
+texture_repeat = 2
+offset_left = 6.0
+offset_top = 22.0
+offset_right = 46.0
+offset_bottom = 32.0
+value = 100.0
+texture_over = ExtResource("8_x3vf3")
+texture_progress = ExtResource("9_apopc")
+tint_under = Color(0.0214346, 0.0214346, 0.0214346, 1)
+tint_progress = Color(0.796078, 0, 0.25098, 1)
+
+[node name="Nike\'s Blessing Selection" parent="GUILayer" unique_id=49163406 instance=ExtResource("10_5htga")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GUILayer" unique_id=1691611936]
+offset_left = 559.0
+offset_top = 24.0
+offset_right = 614.0
+offset_bottom = 64.0
+
+[node name="TextureRect" type="TextureRect" parent="GUILayer/HBoxContainer" unique_id=395785620]
+layout_mode = 2
+texture = ExtResource("11_p5o4e")
+
+[node name="GoldLabel" type="Label" parent="GUILayer/HBoxContainer" unique_id=2094230820]
+layout_mode = 2
+
+[node name="ExperienceManager" parent="." unique_id=1981557741 groups=["experience_manager"] instance=ExtResource("6_fhl08")]
+unique_name_in_owner = true
+
+[node name="NikesBlessing" parent="." unique_id=972293043 instance=ExtResource("11_apopc")]
+
+[connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
+[connection signal="timeout" from="Attack/IceSpearTimer" to="." method="_on_ice_spear_timer_timeout"]
+[connection signal="timeout" from="Attack/IceSpearTimer/IceSpearAttackTimer" to="." method="_on_ice_spear_attack_timer_timeout"]
+[connection signal="body_entered" from="EnemyDetectionArea" to="." method="_on_enemy_detection_area_body_entered"]
+[connection signal="body_exited" from="EnemyDetectionArea" to="." method="_on_enemy_detection_area_body_exited"]
+[connection signal="area_entered" from="GrabArea" to="." method="_on_grab_area_area_entered"]
+[connection signal="area_entered" from="CollectArea" to="." method="_on_collect_area_area_entered"]
+
+[editable path="HurtBox"]

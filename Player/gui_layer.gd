@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var sound_level_up: AudioStreamPlayer = $GUI/LevelUp/Sound_LevelUp
 @onready var item_options = preload("res://Utility/item_option.tscn")
 @onready var health_bar = %HealthBar
+@onready var gold_label = $HBoxContainer/GoldLabel
+
 
 var experience_manager = null
 var level_up_hidden_position = Vector2(220, -300)  # Off-screen position
@@ -24,6 +26,12 @@ func _ready():
 	# Initialize panel off-screen
 	level_up.position = level_up_hidden_position
 	level_up.visible = false
+	
+	var player = get_tree().get_first_node_in_group("player")
+	if player:
+		player.gold_updated.connect(_on_gold_updated)
+		
+	_on_gold_updated(0)
 
 func _process(delta):
 	if get_tree().paused: return
@@ -134,3 +142,7 @@ func _on_player_health_changed(current, max_hp):
 
 func queue_bonus_level():
 	bonus_levels_queued += 1
+
+func _on_gold_updated(amount):
+	if gold_label:
+		gold_label.text = str(int(amount))

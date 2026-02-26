@@ -53,7 +53,7 @@ func _ready():
 	add_child(burn_timer)
 	# --------------
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery)
 	var direction = global_position.direction_to(player.global_position)
 	
@@ -120,7 +120,7 @@ func death():
 	GameEvents.enemy_died.emit(global_position)
 	queue_free()
 
-func _on_hurt_box_hurt(damage, angle, knockback_amount):
+func _on_hurt_box_hurt(_damage, angle, knockback_amount):
 	knockback = angle * knockback_amount
 
 func take_damage(amount: float, crit_chance: float = 0.0, crit_damage: float = 0.0):

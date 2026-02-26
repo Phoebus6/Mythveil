@@ -19,7 +19,7 @@ func init(player):
 	if exp_manager:
 		exp_manager.level_up.connect(_on_level_up)
 
-func _on_level_up(new_level):
+func _on_level_up(_new_level):
 	levels_gained += 1
 	
 	if levels_gained % 3 == 0:

@@ -7,7 +7,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kn3jl"]
 size = Vector2(10, 12)
 
-[node name="ExperienceGem" type="Area2D" unique_id=304555416 groups=["loot"]]
+[node name="ExperienceGem" type="Area2D" unique_id=304555416 groups=["experience", "loot"]]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_bvpv0")
@@ -20,7 +20,7 @@ texture = ExtResource("1_2psq6")
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_kn3jl")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=208249865]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=208249865 groups=["experience", "loot"]]
 stream = ExtResource("3_kn3jl")
 volume_db = -10.0
 

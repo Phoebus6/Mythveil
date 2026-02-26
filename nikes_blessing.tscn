@@ -15,7 +15,7 @@ script = ExtResource("1_g37c7")
 
 [node name="BlueAura" type="Area2D" parent="." unique_id=718300267]
 visible = false
-z_index = -1
+z_index = -2
 scale = Vector2(1.7599981, 1.7599981)
 monitoring = false
 

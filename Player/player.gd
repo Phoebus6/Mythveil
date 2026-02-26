@@ -13,10 +13,13 @@ var summon_count_modifier: float = 0.0
 var global_crit_chance: float = 0.0
 var global_crit_damage: float = 0.0
 var damage_reduction_modifier: float = 0.0
+var gold_modifier: float = 0.0
 var temp_damage_reduction = 0.0
 var is_statue_active = false
 var damage_absorbed = 0.0
 var is_wrath_active = false
+
+var gold_collected = 0.0
 
 
 @export var starting_weapon: PackedScene
@@ -41,6 +44,7 @@ signal health_changed(current, max)
 signal exp_collected(amount)
 signal player_hit(damage_amount)
 signal stats_updated
+signal gold_updated(current_gold)
 
 func _ready():
 	UpgradeManager.player_ref = self
@@ -149,11 +153,18 @@ func _on_grab_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("loot"):
 		area.target = self
 
-func _on_collect_area_area_entered(area: Area2D) -> void:
+func _on_collect_area_area_entered(area):
 	if area.is_in_group("loot"):
-		var gem_exp = area.collect()
-		experience_manager.calculate_experience(gem_exp)
-		exp_collected.emit(gem_exp)
+		if area.has_method("collect"):
+			var value = area.collect()
+			
+			# Use groups or class checks to distinguish
+			if area.is_in_group("experience"):
+				experience_manager.calculate_experience(value)
+			elif area.is_in_group("gold"):
+				add_gold(value)
+			
+			area.queue_free()
 
 func _on_experience_changed(current_exp: int, required_exp: int):
 	set_exp_bar(current_exp, required_exp)
@@ -208,6 +219,12 @@ func apply_global_stat(stat: int, value: float):
 			global_crit_chance += value
 		
 	stats_updated.emit()
+
+func add_gold(amount):
+	var final_amount = amount * (1.0 + gold_modifier)
+	
+	gold_collected += final_amount
+	gold_updated.emit(gold_collected)
 
 func player_death():
 	get_tree().call_deferred("change_scene_to_file", "res://Title/main_menu.tscn")
