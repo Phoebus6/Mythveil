@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bi6n2cnrbgkcj"]
+
+[ext_resource type="PackedScene" uid="uid://cu21ep4843lef" path="res://Structures/structure_base.tscn" id="1_fw6nx"]
+[ext_resource type="Script" uid="uid://bcdtmxunt756w" path="res://Structures/test_shrine.gd" id="2_koryp"]
+[ext_resource type="Texture2D" uid="uid://bkx64yoi2hc7h" path="res://Textures/Structures/Obelisk.png" id="2_q42is"]
+[ext_resource type="Script" uid="uid://c0hxq8cbs31ix" path="res://shrine_option_data.gd" id="3_2yko7"]
+
+[sub_resource type="Resource" id="Resource_2yko7"]
+script = ExtResource("3_2yko7")
+id = "heal"
+title = "Healer"
+description = "Heal 50 HP"
+metadata/_custom_type_script = "uid://c0hxq8cbs31ix"
+
+[node name="Structure Base" unique_id=1878082513 instance=ExtResource("1_fw6nx")]
+script = ExtResource("2_koryp")
+options = Array[ExtResource("3_2yko7")]([SubResource("Resource_2yko7")])
+
+[node name="Sprite2D" parent="." index="0" unique_id=727906172]
+position = Vector2(3, -50)
+scale = Vector2(0.6291667, 0.62916666)
+texture = ExtResource("2_q42is")
+hframes = 14

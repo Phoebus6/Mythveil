@@ -1,25 +1,26 @@
-[gd_scene load_steps=3 format=3 uid="uid://bv5pqhvr3pmc1"]
+[gd_scene format=3 uid="uid://bv5pqhvr3pmc1"]
 
 [ext_resource type="Texture2D" uid="uid://d083hkvjqgiy2" path="res://Textures/Items/Weapons/Winters Breath.png" id="1_5pawb"]
 [ext_resource type="Script" uid="uid://dfih075qmaho5" path="res://Player/Attack/winters_breath.gd" id="1_hqbf6"]
 
-[node name="Winters Breath" type="Area2D" groups=["attack"]]
+[node name="Winters Breath" type="Area2D" unique_id=2144571086 groups=["attack"]]
+scale = Vector2(1.3200011, 1.3200011)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_hqbf6")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1377387642]
 position = Vector2(27, -9.53674e-07)
 scale = Vector2(0.796875, 0.796875)
 texture = ExtResource("1_5pawb")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=268485721]
 position = Vector2(-1.3125, -0.500001)
 scale = Vector2(1.09069, 1.12269)
 polygon = PackedVector2Array(51, -27, 0, -10, 0, 10, 51, 27)
 
-[node name="DurationTimer" type="Timer" parent="."]
+[node name="DurationTimer" type="Timer" parent="." unique_id=1065440017]
 one_shot = true
 
-[node name="HitResetTimer" type="Timer" parent="."]
+[node name="HitResetTimer" type="Timer" parent="." unique_id=1939289059]
 wait_time = 0.5

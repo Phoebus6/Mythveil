@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://yrardej0gd31" path="res://Objects/experience_gem.tscn" id="10_0wqet"]
 [ext_resource type="PackedScene" uid="uid://dwqv7e1uiyqh7" path="res://Structures/shrine_of_blood.tscn" id="12_h2aik"]
 [ext_resource type="PackedScene" uid="uid://d0fp8sj4qrog7" path="res://Structures/statue.tscn" id="13_0wqet"]
+[ext_resource type="PackedScene" uid="uid://bi6n2cnrbgkcj" path="res://Structures/test_shrine.tscn" id="14_awrha"]
 
 [sub_resource type="Resource" id="Resource_lo5ox"]
 script = ExtResource("3_bkhv4")
@@ -222,3 +223,6 @@ position = Vector2(-145, -1)
 
 [node name="Statue" parent="." unique_id=736355471 instance=ExtResource("13_0wqet")]
 position = Vector2(59, -108)
+
+[node name="Structure Base" parent="." unique_id=149780613 instance=ExtResource("14_awrha")]
+position = Vector2(-40, -72)

@@ -22,10 +22,4 @@ shape = SubResource("RectangleShape2D_1qy6a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1237549730]
 shape = SubResource("CircleShape2D_61ygn")
 
-[node name="InteractionUI" type="CanvasLayer" parent="." unique_id=130802944]
-
-[node name="Control" type="Control" parent="InteractionUI" unique_id=176905071]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]

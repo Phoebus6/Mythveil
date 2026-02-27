@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://rjqjfci6lqc3"]
+
+[ext_resource type="Script" uid="uid://dva5i3gg6mapq" path="res://structure_ui_manager.gd" id="1_xhfgo"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=344444966]
+process_mode = 3
+layer = 100
+script = ExtResource("1_xhfgo")
+
+[node name="Control" type="Control" parent="." unique_id=491805934]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=664202857]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/CenterContainer" unique_id=158842895]
+layout_mode = 2
+
+[node name="OptionsContainer" type="VBoxContainer" parent="Control/CenterContainer/PanelContainer" unique_id=60375389]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Control/CenterContainer/PanelContainer/OptionsContainer" unique_id=1393386548]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+vertical_alignment = 1
+
+[node name="FlavorLabel" type="Label" parent="Control/CenterContainer/PanelContainer/OptionsContainer" unique_id=897425563]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Flavor"
+vertical_alignment = 1

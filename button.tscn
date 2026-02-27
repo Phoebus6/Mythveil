@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dqsayj8ggdkts"]
+
+[ext_resource type="Script" uid="uid://kqdg7h1tqplk" path="res://shrine_button_complex.gd" id="1_r04n3"]
+
+[node name="Button" type="Button"]
+custom_minimum_size = Vector2(600, 50)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+script = ExtResource("1_r04n3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Margin1" type="MarginContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "[Title]"
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Description text here"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Cost" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Cost"
+vertical_alignment = 1
+
+[node name="Margin2" type="MarginContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

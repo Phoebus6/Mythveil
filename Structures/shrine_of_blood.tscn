@@ -6,6 +6,7 @@
 
 [node name="Shrine of Blood" unique_id=1878082513 instance=ExtResource("1_xye4o")]
 script = ExtResource("2_deioq")
+flavor_text = "Shrine"
 
 [node name="Sprite2D" parent="." index="0" unique_id=727906172]
 position = Vector2(-1, -92)

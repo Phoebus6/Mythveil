@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cu21ep4843lef"]
+
+[ext_resource type="Script" uid="uid://lmxcsllvnon7" path="res://Structures/structure_base.gd" id="1_61ygn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1qy6a"]
+size = Vector2(45, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_61ygn"]
+radius = 36.05551
+
+[node name="Structure Base" type="StaticBody2D" unique_id=1878082513]
+z_index = 1
+script = ExtResource("1_61ygn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=727906172]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=281736710]
+shape = SubResource("RectangleShape2D_1qy6a")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1006842030]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1237549730]
+shape = SubResource("CircleShape2D_61ygn")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
